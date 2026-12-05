@@ -566,6 +566,144 @@
       background-color: var(--aegean-bg);
     }
 
+    /* Antique Stone Tablet Sub-Tabs for SQL */
+    .sql-subtabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .sql-subtab-btn {
+      background: linear-gradient(180deg, var(--surface) 0%, var(--surface-parchment) 100%);
+      border: 1px solid var(--border);
+      border-bottom: 3px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      color: var(--text-muted);
+      box-shadow: 0 2px 6px rgba(43, 35, 29, 0.04);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease, transform 0.15s ease;
+    }
+
+    .sql-subtab-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .sql-subtab-btn[aria-selected="true"] {
+      color: var(--text);
+      border-color: var(--gold-border);
+      border-bottom-color: var(--aegean);
+      box-shadow: var(--shadow-card);
+    }
+
+    .sql-subtab-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .sql-subtab-rune {
+      width: 28px;
+      height: 28px;
+      flex: 0 0 28px;
+      border-radius: 8px;
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 16px;
+      color: var(--terracotta);
+    }
+
+    .sql-subtab-btn[aria-selected="true"] .sql-subtab-rune {
+      background-color: var(--aegean);
+      border-color: var(--gold);
+      color: #FCFBF7;
+    }
+
+    .sql-subtab-titles {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .sql-subtab-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-subtle);
+    }
+
+    .sql-subtab-btn[aria-selected="true"] .sql-subtab-kicker {
+      color: var(--aegean);
+    }
+
+    .sql-subtab-name {
+      font-family: var(--font-display);
+      font-size: 17px;
+      line-height: 1.2;
+      color: inherit;
+    }
+
+    .sql-subtab-ratio {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+
+    .sql-subtab-btn[aria-selected="true"] .sql-subtab-ratio {
+      color: var(--aegean);
+      border-color: var(--aegean-border);
+      background-color: var(--aegean-bg);
+    }
+
+    .active-lesson-chip {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--aegean);
+      background-color: var(--aegean-bg);
+      border: 1px solid var(--aegean-border);
+      border-radius: 999px;
+      padding: 1px 8px;
+    }
+
+    .task-item.is-active-lesson {
+      background: linear-gradient(90deg, var(--aegean-bg) 0%, transparent 75%);
+    }
+
+    .super-stage-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--terracotta);
+      background-color: var(--terracotta-bg);
+      border: 1px solid var(--terracotta-border);
+      border-radius: 999px;
+      padding: 2px 8px;
+      white-space: nowrap;
+    }
+
     /* Hall of Achievements (Amphoras of Glory) */
     .achievements-card {
       background-color: var(--surface);
@@ -2614,6 +2752,10 @@
         grid-template-columns: 1fr;
       }
 
+      .sql-subtabs {
+        grid-template-columns: 1fr;
+      }
+
       .concept-grid {
         grid-template-columns: 1fr;
       }
@@ -2878,9 +3020,33 @@
             <ellipse cx="9" cy="4.5" rx="6" ry="2.2" stroke="currentColor" stroke-width="1.4"/>
             <path d="M3 4.5V13.5C3 14.7 5.7 15.7 9 15.7C12.3 15.7 15 14.7 15 13.5V4.5M3 9C3 10.2 5.7 11.2 9 11.2C12.3 11.2 15 10.2 15 9" stroke="currentColor" stroke-width="1.4"/>
           </svg>
-          <span>База: SQL + Stepik (детально)</span>
+          <span>SQL: Боевой и Data Engineering</span>
         </span>
-        <span class="track-ratio" id="ratio-sql-base">0/21</span>
+        <span class="track-ratio" id="ratio-sql-base">0/15</span>
+      </button>
+    </nav>
+
+    <!-- SQL Sub-Tabs (Antique Stone Tablets) -->
+    <nav class="sql-subtabs" id="sql-subtabs" hidden aria-label="Разделы SQL">
+      <button class="sql-subtab-btn" type="button" data-subtrack="sql_combat" aria-selected="true">
+        <span class="sql-subtab-main">
+          <span class="sql-subtab-rune" aria-hidden="true">Σ</span>
+          <span class="sql-subtab-titles">
+            <span class="sql-subtab-kicker">Основная вкладка</span>
+            <span class="sql-subtab-name">Боевой SQL: Парсинг, Боты и Бэкенд</span>
+          </span>
+        </span>
+        <span class="sql-subtab-ratio" id="ratio-sql-combat">0/9</span>
+      </button>
+      <button class="sql-subtab-btn" type="button" data-subtrack="sql_de" aria-selected="false">
+        <span class="sql-subtab-main">
+          <span class="sql-subtab-rune" aria-hidden="true">Δ</span>
+          <span class="sql-subtab-titles">
+            <span class="sql-subtab-kicker">Дополнительный модуль</span>
+            <span class="sql-subtab-name">Продвинутый SQL: Аналитика и Data Engineering</span>
+          </span>
+        </span>
+        <span class="sql-subtab-ratio" id="ratio-sql-de">0/6</span>
       </button>
     </nav>
 
@@ -3199,12 +3365,213 @@
           warning: '',
           outcome: 'полноценный серверный «мозг», связывающий Telegram Mini App, бота и базу данных в единую систему.'
         },
-        { id: 0, track: 'sql_base', rune: 'Α', label: 'Этап 0', shortName: 'Фундамент', title: 'Фундамент (уже в арсенале)', dates: '', warning: '', outcome: '' },
-        { id: 1, track: 'sql_base', rune: 'Σ', label: 'Этап 1', shortName: 'SQL + SQLite', title: 'SQL на максимум + SQLite (сейчас в фокусе)', dates: '', warning: '', outcome: '' },
-        { id: 2, track: 'sql_base', rune: 'Λ', label: 'Этап 2', shortName: 'Stepik 80/20', title: 'Добить Stepik Продвинутый + Профи по Парето 80/20', dates: '', warning: '', outcome: '' },
-        { id: 3, track: 'sql_base', rune: 'Δ', label: 'Этап 3', shortName: 'ООП', title: 'Экспресс-ООП (без воды)', dates: '', warning: '', outcome: '' },
-        { id: 4, track: 'sql_base', rune: 'Φ', label: 'Этап 4', shortName: 'Парсер API', title: 'Проект №1 — Парсер / API-сборщик (первый коммерческий навык)', dates: '', warning: '', outcome: '' },
-        { id: 5, track: 'sql_base', rune: 'Ω', label: 'Этап 5', shortName: 'Telegram-бот', title: 'Проект №2 — Telegram-бот + Первые деньги', dates: '', warning: '', outcome: '' }
+        {
+          id: 20,
+          track: 'sql_base',
+          subTrack: 'sql_combat',
+          rune: 'Α',
+          label: 'Блок 0',
+          shortName: 'База запросов',
+          title: 'База запросов (Пройдено)',
+          dates: '',
+          warning: '',
+          outcome: ''
+        },
+        {
+          id: 21,
+          track: 'sql_base',
+          subTrack: 'sql_combat',
+          rune: 'Σ',
+          label: 'Мини-блок 1',
+          shortName: 'Склейка списков',
+          title: 'Склейка списков (Пройдено)',
+          dates: '',
+          warning: '',
+          outcome: ''
+        },
+        {
+          id: 22,
+          track: 'sql_base',
+          subTrack: 'sql_combat',
+          rune: 'Φ',
+          label: 'Блок 2',
+          shortName: 'Архитектура БД',
+          title: 'Архитектура баз для ботов и парсеров (ТЕКУЩИЙ ЭТАП)',
+          dates: '',
+          warning: '',
+          outcome: 'уверенное проектирование таблиц для ботов и парсеров, защита от дублей и безопасный CRUD.'
+        },
+        {
+          id: 23,
+          track: 'sql_base',
+          subTrack: 'sql_combat',
+          superStage: true,
+          rune: 'Ω',
+          label: 'Блок 3',
+          shortName: 'Фишки бэкендера',
+          title: 'Фишки уверенного бэкендера (СУПЕР-ЦЕЛЬ при закрытии всего блока)',
+          dates: '',
+          warning: '',
+          outcome: 'владение CASE WHEN, COALESCE, подзапросами, транзакциями и индексами для быстрого и надёжного продакшена.'
+        },
+        {
+          id: 24,
+          track: 'sql_base',
+          subTrack: 'sql_de',
+          rune: 'Δ',
+          label: 'Блок 4',
+          shortName: 'Аналитика и DE',
+          title: 'Чистый код и аналитика (DE и история цен)',
+          dates: '',
+          warning: '',
+          outcome: 'читаемые запросы через CTE, оконная аналитика истории цен и точные выборки по периодам.'
+        },
+        {
+          id: 25,
+          track: 'sql_base',
+          subTrack: 'sql_de',
+          superStage: true,
+          rune: 'Λ',
+          label: 'Блок 5',
+          shortName: 'PostgreSQL + Python',
+          title: 'Боевой PostgreSQL + Python (СУПЕР-ЦЕЛЬ)',
+          dates: '',
+          warning: '',
+          outcome: 'боевой продакшен-стек PostgreSQL + JSONB + асинхронный Python (aiosqlite / asyncpg) для Telegram-бота с корзиной и заказами.'
+        },
+        { id: 0, track: 'sql_base', subTrack: 'legacy', rune: 'Α', label: 'Этап 0', shortName: 'Фундамент', title: 'Фундамент (уже в арсенале)', dates: '', warning: '', outcome: '' },
+        { id: 1, track: 'sql_base', subTrack: 'legacy', rune: 'Σ', label: 'Этап 1', shortName: 'SQL + SQLite', title: 'SQL на максимум + SQLite (сейчас в фокусе)', dates: '', warning: '', outcome: '' },
+        { id: 2, track: 'sql_base', subTrack: 'legacy', rune: 'Λ', label: 'Этап 2', shortName: 'Stepik 80/20', title: 'Добить Stepik Продвинутый + Профи по Парето 80/20', dates: '', warning: '', outcome: '' },
+        { id: 3, track: 'sql_base', subTrack: 'legacy', rune: 'Δ', label: 'Этап 3', shortName: 'ООП', title: 'Экспресс-ООП (без воды)', dates: '', warning: '', outcome: '' },
+        { id: 4, track: 'sql_base', subTrack: 'legacy', rune: 'Φ', label: 'Этап 4', shortName: 'Парсер API', title: 'Проект №1 — Парсер / API-сборщик (первый коммерческий навык)', dates: '', warning: '', outcome: '' },
+        { id: 5, track: 'sql_base', subTrack: 'legacy', rune: 'Ω', label: 'Этап 5', shortName: 'Telegram-бот', title: 'Проект №2 — Telegram-бот + Первые деньги', dates: '', warning: '', outcome: '' }
+      ];
+
+      var SQL_SEED_ITEMS = [
+        // Подвкладка 1: Боевой SQL: Парсинг, Боты и Бэкенд
+        {
+          stageId: 20,
+          done: true,
+          text: '`DISTINCT`, `AS`, `ORDER BY`, `LIMIT / OFFSET`, `LIKE`',
+          note: 'Базовая выборка, уникальные значения, алиасы, фильтрация по шаблону, сортировка и пагинация.',
+          url: 'https://sql-academy.org/ru/guide',
+          prompt: ''
+        },
+        {
+          stageId: 20,
+          done: true,
+          text: '`GROUP BY` + `HAVING` и агрегатные функции (`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`)',
+          note: 'Сводная статистика по группам и фильтрация уже сгруппированных результатов.',
+          url: 'https://sql-academy.org/ru/guide',
+          prompt: ''
+        },
+        {
+          stageId: 20,
+          done: true,
+          text: '`INNER JOIN` и `LEFT JOIN` (включая поиск «потеряшек» через `WHERE ... IS NULL`)',
+          note: 'Объединение нескольких таблиц и поиск записей без пары в связанной таблице.',
+          url: 'https://sql-academy.org/ru/guide',
+          prompt: ''
+        },
+        {
+          stageId: 21,
+          done: true,
+          text: '`UNION` и `UNION ALL` (объединение однотипных выборок без лишней экзотики)',
+          note: 'UNION убирает дубликаты, UNION ALL просто склеивает результаты друг под друга (как list1 + list2 в Python).',
+          url: 'https://sql-academy.org/ru/guide',
+          prompt: ''
+        },
+        {
+          stageId: 22,
+          done: false,
+          activeLesson: true,
+          text: 'Урок 2 (Активный): `CREATE TABLE`, `DROP`, `ALTER`, типы данных (`INTEGER`, `TEXT`, `REAL`, `DECIMAL / NUMERIC` для денег и цен, `BOOLEAN`, `DATETIME`) и ограничения (`PRIMARY KEY`, `AUTOINCREMENT`, `NOT NULL`, `UNIQUE`, `DEFAULT`)',
+          note: 'Текущий активный шаг. Научиться проектировать таблицы с правильными типами данных (особенно DECIMAL/NUMERIC для точных цен и баланса) и ограничениями целостности.',
+          url: 'https://sql-academy.org/ru/guide',
+          prompt: 'Проведи Урок 2 по SQL: CREATE TABLE, DROP, ALTER, типы данных (INTEGER, TEXT, REAL, DECIMAL/NUMERIC для денег и цен, BOOLEAN, DATETIME) и ограничения (PRIMARY KEY, AUTOINCREMENT, NOT NULL, UNIQUE, DEFAULT). Объясни на примерах базы CS2 и Telegram-бота + дай 3 практические задачи.'
+        },
+        {
+          stageId: 22,
+          done: false,
+          text: 'Урок 3: Внешние ключи (`FOREIGN KEY`) и каскадное удаление (`ON DELETE CASCADE`), чтобы при удалении юзера не оставался мусор',
+          note: 'Связи «один-ко-многим» между таблицами (users -> orders/inventory) и автоматическая очистка зависимых строк через ON DELETE CASCADE.',
+          url: 'https://sql-academy.org/ru/guide',
+          prompt: 'Проведи Урок 3 по SQL: внешние ключи FOREIGN KEY и каскадное удаление ON DELETE CASCADE на примере связки таблиц users, orders и cart_items для Telegram-бота. Объясни, как избежать «сиротских» записей + 2 задачи.'
+        },
+        {
+          stageId: 22,
+          done: false,
+          text: 'Урок 4: Изменение данных (CRUD) — `INSERT INTO` с защитой парсера и 1С-выгрузок от дублей (`INSERT OR IGNORE`, `ON CONFLICT DO NOTHING` и полноценный UPSERT `ON CONFLICT DO UPDATE`), плюс `UPDATE` и `DELETE` с обязательным `WHERE`',
+          note: 'Безопасная запись и обновление данных при повторных прогонах парсера или выгрузок из 1С, а также правило проверки WHERE перед UPDATE/DELETE.',
+          url: 'https://sql-academy.org/ru/guide',
+          prompt: 'Проведи Урок 4 по SQL (боевой CRUD): INSERT INTO с защитой от дублей (INSERT OR IGNORE, ON CONFLICT DO NOTHING и UPSERT ON CONFLICT DO UPDATE) для парсера и 1С, а также UPDATE и DELETE с правилом безопасности WHERE. Примеры + 3 задачи.'
+        },
+        {
+          stageId: 23,
+          done: false,
+          text: 'Урок 5: Логика внутри SQL — `CASE WHEN` (как `if-elif-else` в Python) и `COALESCE` (защита от `None`/`NULL`)',
+          note: 'Категоризация строк прямо в запросе через CASE WHEN ... THEN ... ELSE ... END и подстановка значений по умолчанию вместо NULL через COALESCE.',
+          url: 'https://sql-academy.org/ru/guide',
+          prompt: 'Проведи Урок 5 по SQL: условная логика CASE WHEN (аналог if-elif-else в Python) и COALESCE для защиты от NULL/None. Покажи на примерах скидок, статусов заказов и расчёта цен + 3 мини-задачи.'
+        },
+        {
+          stageId: 23,
+          done: false,
+          text: 'Урок 6: Подзапросы (Subqueries), транзакции (`BEGIN / COMMIT / ROLLBACK` для защиты заказов и баланса при сбоях) и индексы (`CREATE INDEX`) для быстрого поиска',
+          note: 'Атомарные операции с балансом и заказами через транзакции, ускорение выборок по telegram_id/sku с помощью индексов и фильтрация через подзапросы.',
+          url: 'https://sql-academy.org/ru/guide',
+          prompt: 'Проведи Урок 6 по SQL: простые подзапросы (Subqueries), транзакции (BEGIN / COMMIT / ROLLBACK) для защиты баланса/заказов и индексы (CREATE INDEX) для ускорения поиска. Примеры из бота и парсера + 3 задачи.'
+        },
+
+        // Подвкладка 2: Продвинутый SQL: Аналитика и Data Engineering
+        {
+          stageId: 24,
+          done: false,
+          text: 'Урок 7: CTE (`WITH ... AS`) — читаемые многоэтажные запросы вместо каши из вложенных подзапросов',
+          note: 'Разбиение сложной аналитики на понятные именованные шаги с помощью Common Table Expressions (WITH step1 AS (...), step2 AS (...)).',
+          url: 'https://www.postgresql.org/docs/current/queries-with.html',
+          prompt: 'Проведи Урок 7 по продвинутому SQL: CTE (WITH ... AS) — как писать чистые многоэтажные запросы вместо глубоких вложенных подзапросов. Пример: расчёт прибыли по скинам CS2 или заказам бота + 2 задачи.'
+        },
+        {
+          stageId: 24,
+          done: false,
+          text: 'Урок 8: Оконные функции (Window Functions) — `OVER()`, `PARTITION BY`, `ROW_NUMBER()` (удаление дублей и поиск самой свежей цены), `LAG()` / `LEAD()` (сравнение цены скина сегодня и вчера)',
+          note: 'Главный инструмент DE и аналитики: ранжирование без схлопывания строк, дедупликация логов и расчёт изменения цены во времени.',
+          url: 'https://www.postgresql.org/docs/current/tutorial-window.html',
+          prompt: 'Проведи Урок 8 по SQL: оконные функции (OVER, PARTITION BY, ROW_NUMBER для поиска самой свежей цены и удаления дублей, LAG/LEAD для сравнения цены сегодня и вчера). На примере истории цен Steam + 3 задачи.'
+        },
+        {
+          stageId: 24,
+          done: false,
+          text: 'Урок 9: Работа со временем и периодами — выборки за последние 24 часа / 7 дней, `DATE_TRUNC`, группировка статистики по дням и месяцам',
+          note: 'Агрегация временных рядов (выручка по дням, динамика цен за неделю) и интервальная фильтрация (NOW() - INTERVAL).',
+          url: 'https://www.postgresql.org/docs/current/functions-datetime.html',
+          prompt: 'Проведи Урок 9 по SQL: работа со временем и периодами (выборки за 24 часа / 7 дней, DATE_TRUNC, группировка статистики по дням и месяцам в PostgreSQL и SQLite). Примеры отчётов для бота и парсера + 2 задачи.'
+        },
+        {
+          stageId: 25,
+          done: false,
+          text: 'Урок 10: Фишки PostgreSQL для продакшена — отличия от SQLite (`SERIAL` / `UUID`, регистронезависимый поиск `ILIKE`, возврат данных при записи через `RETURNING id`)',
+          note: 'Переход с локального SQLite на боевой PostgreSQL: автоинкремент и UUID, удобный поиск по каталогу (ILIKE) и получение созданного id без второго SELECT.',
+          url: 'https://www.postgresql.org/docs/current/',
+          prompt: 'Проведи Урок 10 по PostgreSQL для продакшена: ключевые отличия от SQLite — SERIAL/BIGSERIAL и UUID, регистронезависимый поиск ILIKE и RETURNING id при INSERT/UPDATE. Примеры + 2 задачи.'
+        },
+        {
+          stageId: 25,
+          done: false,
+          text: 'Урок 11: Работа с `JSONB` — сохранение и разбор сырых JSON-ответов от API (Steam, 1С) прямо внутри базы',
+          note: 'Хранение полуструктурированных данных API в колонках JSONB, извлечение полей операторами -> и ->>, и GIN-индексы.',
+          url: 'https://www.postgresql.org/docs/current/datatype-json.html',
+          prompt: 'Проведи Урок 11 по PostgreSQL: работа с JSONB — сохранение сырых ответов от API Steam и 1С, извлечение ключей через -> и ->> и фильтрация внутри JSONB. Примеры + 2 задачи.'
+        },
+        {
+          stageId: 25,
+          done: false,
+          text: 'Урок 12: Практика связки с Python — защита от SQL-инъекций (параметризованные запросы `?` / `$1`), асинхронная работа через `aiosqlite` / `asyncpg` и проектирование реальной БД для Telegram-бота с корзиной и заказами',
+          note: 'Финальная сборка знаний: безопасные параметризованные запросы, пулы соединений asyncpg/aiosqlite и схема БД реального коммерческого бота.',
+          url: 'https://docs.python.org/3/library/sqlite3.html',
+          prompt: 'Проведи Урок 12: практика связки PostgreSQL/SQLite с Python — защита от SQL-инъекций (? и $1), асинхронная работа через aiosqlite/asyncpg и проектирование полной схемы БД для Telegram-бота с корзиной и заказами.'
+        }
       ];
 
       var BACKEND_SEED_ITEMS = [
@@ -3616,7 +3983,9 @@
           desc: 'Выполнена первая учебная задача на пути к вершине.',
           superGoal: false,
           check: function (tasks) {
-            return tasks.some(function (t) { return t.done && t.stageId !== 0; });
+            return tasks.some(function (t) {
+              return t.done && t.stageId !== 0 && t.stageId !== 20 && t.stageId !== 21;
+            });
           }
         },
         {
@@ -3625,7 +3994,9 @@
           desc: 'Закрыто 3 или более активных задач — уверенный темп задан!',
           superGoal: false,
           check: function (tasks) {
-            return tasks.filter(function (t) { return t.done && t.stageId !== 0; }).length >= 3;
+            return tasks.filter(function (t) {
+              return t.done && t.stageId !== 0 && t.stageId !== 20 && t.stageId !== 21;
+            }).length >= 3;
           }
         },
         {
@@ -3659,10 +4030,12 @@
         {
           id: 'sql-sage',
           title: 'Хранитель SQL',
-          desc: 'Закрыты все задачи этапа «SQL на максимум + SQLite».',
+          desc: 'Закрыты все блоки «Боевого SQL: Парсинг, Боты и Бэкенд».',
           superGoal: true,
           check: function (tasks) {
-            var stageTasks = tasks.filter(function (t) { return t.stageId === 1; });
+            var stageTasks = tasks.filter(function (t) {
+              return t.stageId === 22 || t.stageId === 23;
+            });
             return stageTasks.length > 0 && stageTasks.every(function (t) { return t.done; });
           }
         },
@@ -3701,6 +4074,7 @@
       var state = {
         tasks: [],
         activeTrack: 'backend',
+        activeSqlSubTrack: 'sql_combat',
         activeTab: 'upcoming',
         theme: 'day',
         isAddOpen: false,
@@ -3736,6 +4110,10 @@
         trackButtons: document.querySelectorAll('.track-btn'),
         ratioBackend: document.getElementById('ratio-backend'),
         ratioSqlBase: document.getElementById('ratio-sql-base'),
+        sqlSubtabs: document.getElementById('sql-subtabs'),
+        sqlSubtabButtons: document.querySelectorAll('.sql-subtab-btn'),
+        ratioSqlCombat: document.getElementById('ratio-sql-combat'),
+        ratioSqlDe: document.getElementById('ratio-sql-de'),
         achievementsHall: document.getElementById('achievements-hall'),
         backendConcept: document.getElementById('backend-concept'),
         tabButtons: document.querySelectorAll('.tab-btn'),
@@ -4129,8 +4507,21 @@
 
       function getStagesForTrack(track) {
         return STAGES.filter(function (stage) {
-          return stage.track === track;
+          if (stage.track !== track) { return false; }
+          if (track === 'sql_base') {
+            return stage.subTrack === state.activeSqlSubTrack;
+          }
+          return true;
         });
+      }
+
+      function isTaskInActiveScope(task) {
+        var stage = getStageById(task.stageId);
+        if (!stage || stage.track !== state.activeTrack) { return false; }
+        if (state.activeTrack === 'sql_base') {
+          return stage.subTrack === state.activeSqlSubTrack;
+        }
+        return true;
       }
 
       function getRankForPercent(percent) {
@@ -4142,9 +4533,7 @@
       }
 
       function computeTrackProgressAndRank() {
-        var trackTasks = state.tasks.filter(function (t) {
-          return getStageTrack(t.stageId) === state.activeTrack;
-        });
+        var trackTasks = state.tasks.filter(isTaskInActiveScope);
         var total = trackTasks.length;
         var doneCount = trackTasks.filter(function (t) { return t.done; }).length;
         var percent = total === 0 ? 0 : Math.round((doneCount / total) * 100);
@@ -4312,6 +4701,7 @@
             stageId: item.stageId,
             group: item.group || '',
             superGoal: Boolean(item.superGoal),
+            activeLesson: Boolean(item.activeLesson),
             text: item.text,
             note: item.note || '',
             url: item.url || '',
@@ -4327,13 +4717,30 @@
         return mapSeedList(BACKEND_SEED_ITEMS, 'be');
       }
 
-      function buildSqlBaseSeedTasks() {
-        return mapSeedList(SEED_ITEMS, 'seed');
+      function buildSqlTrackSeedTasks() {
+        return mapSeedList(SQL_SEED_ITEMS, 'sql');
+      }
+
+      function migrateSqlCurriculumIfNeeded(tasks) {
+        var hasNewSql = tasks.some(function (t) {
+          return t.stageId >= 20 && t.stageId <= 25;
+        });
+        if (hasNewSql) {
+          return { tasks: tasks, migrated: false };
+        }
+        var preserved = tasks.filter(function (t) {
+          if (t.stageId >= 10 && t.stageId <= 13) { return true; }
+          return t.id.indexOf('seed-') !== 0;
+        });
+        return {
+          tasks: preserved.concat(buildSqlTrackSeedTasks()),
+          migrated: true
+        };
       }
 
       function buildInitialTasks() {
         var backendTasks = buildBackendSeedTasks();
-        var sqlBaseTasks = null;
+        var customLegacy = [];
         try {
           var legacyRaw = localStorage.getItem(LEGACY_V4_KEY);
           if (legacyRaw !== null) {
@@ -4343,16 +4750,15 @@
               : (legacyParsed && Array.isArray(legacyParsed.tasks) ? legacyParsed.tasks : null);
             var normalizedLegacy = normalizeTaskList(legacyList);
             if (normalizedLegacy !== null) {
-              sqlBaseTasks = normalizedLegacy;
+              customLegacy = normalizedLegacy.filter(function (t) {
+                return t.id.indexOf('seed-') !== 0;
+              });
             }
           }
         } catch (err) {
-          sqlBaseTasks = null;
+          customLegacy = [];
         }
-        if (sqlBaseTasks === null) {
-          sqlBaseTasks = buildSqlBaseSeedTasks();
-        }
-        return backendTasks.concat(sqlBaseTasks);
+        return backendTasks.concat(buildSqlTrackSeedTasks(), customLegacy);
       }
 
       function isValidStageId(val) {
@@ -4393,6 +4799,7 @@
             stageId: item.stageId,
             group: group,
             superGoal: Boolean(item.superGoal),
+            activeLesson: Boolean(item.activeLesson),
             text: text.slice(0, 500),
             note: note,
             url: cleanUrl,
@@ -4434,7 +4841,11 @@
           var list = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.tasks) ? parsed.tasks : null);
           var normalized = normalizeTaskList(list);
           if (normalized !== null) {
-            state.tasks = normalized;
+            var res = migrateSqlCurriculumIfNeeded(normalized);
+            state.tasks = res.tasks;
+            if (res.migrated) {
+              saveTasks();
+            }
             return;
           }
         } catch (err) {
@@ -4737,10 +5148,12 @@
         var isExpanded = Boolean(hasDetails && state.expandedIds[task.id]);
         var isEditingUrl = state.editingUrlTaskId === task.id;
         var superFlag = isSuperGoalTask(task);
+        var activeFlag = Boolean(task.activeLesson && !task.done);
 
         var li = document.createElement('li');
         li.className = 'task-item' +
           (task.done ? ' is-done' : '') +
+          (activeFlag ? ' is-active-lesson' : '') +
           (isExpanded ? ' is-expanded' : '');
 
         var row = document.createElement('div');
@@ -4776,7 +5189,7 @@
 
           var textSpan = document.createElement('span');
           textSpan.className = 'task-text';
-          textSpan.textContent = task.text;
+          appendRichText(textSpan, task.text);
 
           var chevron = document.createElement('span');
           chevron.className = 'task-chevron';
@@ -4799,13 +5212,20 @@
         } else {
           var textEl = document.createElement('div');
           textEl.className = 'task-text';
-          textEl.textContent = task.text;
+          appendRichText(textEl, task.text);
           body.appendChild(textEl);
         }
 
-        if (options.showStageChip || (task.done && task.completedAt) || superFlag) {
+        if (options.showStageChip || (task.done && task.completedAt) || superFlag || (activeFlag && !task.done)) {
           var submeta = document.createElement('div');
           submeta.className = 'task-submeta';
+
+          if (activeFlag && !task.done) {
+            var activeChip = document.createElement('span');
+            activeChip.className = 'active-lesson-chip';
+            activeChip.textContent = 'Активный урок';
+            submeta.appendChild(activeChip);
+          }
 
           if (superFlag) {
             var superChip = document.createElement('span');
@@ -5069,6 +5489,32 @@
         });
       }
 
+      function renderSqlSubtabs() {
+        if (!els.sqlSubtabs) { return; }
+        var isSql = state.activeTrack === 'sql_base';
+        els.sqlSubtabs.hidden = !isSql;
+        if (!isSql) { return; }
+
+        var combatDone = 0, combatTotal = 0, deDone = 0, deTotal = 0;
+        state.tasks.forEach(function (t) {
+          var st = getStageById(t.stageId);
+          if (!st || st.track !== 'sql_base') { return; }
+          if (st.subTrack === 'sql_combat') {
+            combatTotal++;
+            if (t.done) { combatDone++; }
+          } else if (st.subTrack === 'sql_de') {
+            deTotal++;
+            if (t.done) { deDone++; }
+          }
+        });
+
+        if (els.ratioSqlCombat) { els.ratioSqlCombat.textContent = combatDone + '/' + combatTotal; }
+        if (els.ratioSqlDe) { els.ratioSqlDe.textContent = deDone + '/' + deTotal; }
+        els.sqlSubtabButtons.forEach(function (btn) {
+          btn.setAttribute('aria-selected', String(btn.dataset.subtrack === state.activeSqlSubTrack));
+        });
+      }
+
       function renderAscentHeader() {
         var info = computeTrackProgressAndRank();
         els.rankLabel.textContent = info.rank;
@@ -5235,7 +5681,7 @@
         var upcomingCount = 0, focusCount = 0, doneCount = 0;
         state.tasks.forEach(function (t) {
           if (!t.done && t.starred) { focusCount++; }
-          if (getStageTrack(t.stageId) !== state.activeTrack) { return; }
+          if (!isTaskInActiveScope(t)) { return; }
           if (t.done) { doneCount++; } else { upcomingCount++; }
         });
         els.countUpcoming.textContent = String(upcomingCount);
@@ -5326,6 +5772,13 @@
             statusActive.className = 'stage-status-badge is-active';
             statusActive.textContent = 'В процессе';
             meta.appendChild(statusActive);
+          }
+
+          if (stage.superStage && !isCompleted) {
+            var superStageBadge = document.createElement('span');
+            superStageBadge.className = 'super-stage-badge';
+            superStageBadge.textContent = 'Супер-цель';
+            meta.appendChild(superStageBadge);
           }
 
           if (stage.dates) {
@@ -5459,7 +5912,7 @@
 
       function renderDoneView() {
         var doneTasks = state.tasks
-          .filter(function (t) { return t.done && getStageTrack(t.stageId) === state.activeTrack; })
+          .filter(function (t) { return t.done && isTaskInActiveScope(t); })
           .map(function (t, index) { return { task: t, index: index }; })
           .sort(function (a, b) {
             var timeA = a.task.completedAt ? Date.parse(a.task.completedAt) : 0;
@@ -5655,6 +6108,7 @@
 
       function render() {
         renderTrackSwitcher();
+        renderSqlSubtabs();
         renderAscentHeader();
         renderAchievementsHall();
         renderConceptCard();
@@ -5925,6 +6379,20 @@
           });
         });
 
+        els.sqlSubtabButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var nextSub = btn.dataset.subtrack;
+            if (!nextSub || nextSub === state.activeSqlSubTrack) { return; }
+            state.activeSqlSubTrack = nextSub;
+            state.editingUrlTaskId = null;
+            populateStageSelect();
+            if (state.isAddOpen) {
+              els.stageSelect.value = String(getDefaultStageId());
+            }
+            render();
+          });
+        });
+
         els.tabButtons.forEach(function (btn) {
           btn.addEventListener('click', function () {
             var nextTab = btn.dataset.tab;
@@ -5977,6 +6445,7 @@
             stageId: stageId,
             group: '',
             superGoal: false,
+            activeLesson: false,
             text: text,
             note: note,
             url: cleanUrl,
