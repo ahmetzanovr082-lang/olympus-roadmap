@@ -495,7 +495,7 @@
     /* Track Switcher */
     .track-switcher {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
       background-color: var(--surface-parchment);
       border: 1px solid var(--border);
@@ -758,7 +758,7 @@
 
     .amphora-grid {
       display: grid;
-      grid-template-columns: repeat(8, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
       gap: 10px;
       padding: 14px 16px;
     }
@@ -2767,14 +2767,27 @@
 
       .tabs {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         width: 100%;
       }
 
       .tab-btn {
-        padding: 7px 6px;
-        font-size: 12px;
-        gap: 4px;
+        min-width: 0;
+        padding: 7px 4px;
+        font-size: 11px;
+        gap: 3px;
+        overflow: hidden;
+      }
+
+      .tab-btn svg {
+        width: 13px;
+        height: 13px;
+        flex-shrink: 0;
+      }
+
+      .tab-count {
+        padding: 1px 5px;
+        font-size: 10px;
       }
 
       .add-toggle-btn {
@@ -3023,6 +3036,15 @@
           <span>SQL: Боевой и Data Engineering</span>
         </span>
         <span class="track-ratio" id="ratio-sql-base">0/15</span>
+      </button>
+      <button class="track-btn" type="button" data-track="vibecoding" aria-selected="false">
+        <span class="track-btn-label">
+          <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M3 5.5L6.5 9L3 12.5M8.5 12.5H15M9.5 3.5L11 5.5L13 4.5L12 6.5L14 7.5L11.5 8L10.5 10L9.8 7.8L7.5 7.2L9.5 6L9.5 3.5Z" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Инженерный вайбкодинг</span>
+        </span>
+        <span class="track-ratio" id="ratio-vibecoding">0/16</span>
       </button>
     </nav>
 
@@ -3444,7 +3466,232 @@
         { id: 2, track: 'sql_base', subTrack: 'legacy', rune: 'Λ', label: 'Этап 2', shortName: 'Stepik 80/20', title: 'Добить Stepik Продвинутый + Профи по Парето 80/20', dates: '', warning: '', outcome: '' },
         { id: 3, track: 'sql_base', subTrack: 'legacy', rune: 'Δ', label: 'Этап 3', shortName: 'ООП', title: 'Экспресс-ООП (без воды)', dates: '', warning: '', outcome: '' },
         { id: 4, track: 'sql_base', subTrack: 'legacy', rune: 'Φ', label: 'Этап 4', shortName: 'Парсер API', title: 'Проект №1 — Парсер / API-сборщик (первый коммерческий навык)', dates: '', warning: '', outcome: '' },
-        { id: 5, track: 'sql_base', subTrack: 'legacy', rune: 'Ω', label: 'Этап 5', shortName: 'Telegram-бот', title: 'Проект №2 — Telegram-бот + Первые деньги', dates: '', warning: '', outcome: '' }
+        { id: 5, track: 'sql_base', subTrack: 'legacy', rune: 'Ω', label: 'Этап 5', shortName: 'Telegram-бот', title: 'Проект №2 — Telegram-бот + Первые деньги', dates: '', warning: '', outcome: '' },
+        {
+          id: 30,
+          track: 'vibecoding',
+          rune: 'Α',
+          label: 'Модуль 1',
+          shortName: 'Кодинг-агент',
+          title: 'От веб-чата к кодинг-агенту',
+          dates: 'Ступень 1',
+          warning: '',
+          outcome: 'работа с агентом прямо в папке проекта через терминал и строгая гигиена секретов.'
+        },
+        {
+          id: 31,
+          track: 'vibecoding',
+          rune: 'Β',
+          label: 'Модуль 2',
+          shortName: 'Интервью',
+          title: 'Интервью вместо «промпта в одну строку»',
+          dates: 'Ступень 2',
+          warning: '',
+          outcome: 'архитектурные решения остаются за тобой, а агент помогает взвесить плюсы и минусы.'
+        },
+        {
+          id: 32,
+          track: 'vibecoding',
+          rune: 'Γ',
+          label: 'Модуль 3',
+          shortName: 'Память MD',
+          title: 'Внешняя память проекта (борьба с контекстным окном)',
+          dates: 'Ступень 3',
+          warning: '',
+          outcome: 'связка SPEC.md + PLAN.md + PROGRESS.md и компактный AGENTS.md + Skills позволяют безболезненно менять агентов.'
+        },
+        {
+          id: 33,
+          track: 'vibecoding',
+          rune: 'Δ',
+          label: 'Модуль 4',
+          shortName: 'Git-страховка',
+          title: 'Git как страховка и точка возврата',
+          dates: 'Ступень 4',
+          warning: '',
+          outcome: 'любой неудачный эксперимент откатывается за 5 секунд к чистому локальному коммиту.'
+        },
+        {
+          id: 34,
+          track: 'vibecoding',
+          superStage: true,
+          rune: 'Θ',
+          label: 'Модуль 5',
+          shortName: 'TDD + Ревью',
+          title: 'TDD (сначала тесты, потом код) + Независимое ревью',
+          dates: 'Ступень 5 · Супер-цель',
+          warning: 'Жёсткое правило: агент не имеет права править тесты без твоего явного разрешения!',
+          outcome: 'зелёные автотесты строго по SPEC.md и независимый аудит логических багов вторым мнением.'
+        },
+        {
+          id: 35,
+          track: 'vibecoding',
+          rune: 'Φ',
+          label: 'Модуль 6',
+          shortName: 'UI и браузер',
+          title: 'Проверка глазами агента (UI и браузер)',
+          dates: 'Ступень 6',
+          warning: '',
+          outcome: 'агент сам открывает сайт в мобильной и десктопной вёрстке, кликает сценарии, проверяет консоль и приносит скриншоты.'
+        },
+        {
+          id: 36,
+          track: 'vibecoding',
+          superStage: true,
+          rune: 'Ω',
+          label: 'Модуль 7',
+          shortName: 'Worktree / Рой',
+          title: 'Мультиагентность и git worktree',
+          dates: 'Ступень 7 · Супер-цель',
+          warning: '',
+          outcome: 'умение запускать параллельных агентов в изолированных git worktree с финальным слиянием — и знать, когда это лишнее.'
+        }
+      ];
+
+      var VIBECODING_SEED_ITEMS = [
+        // Модуль 1: От веб-чата к кодинг-агенту
+        {
+          stageId: 30,
+          done: false,
+          text: 'Переход от копипасты из веб-чата к агентам в папке проекта (`Antigravity`, `OpenCode`, `Codex`, `Claude Code`)',
+          note: 'Работать с кодом напрямую в рабочей директории, а не перекидывать файлы руками через браузерный чат.',
+          url: '',
+          prompt: 'Проведи обзор структуры текущего проекта в рабочей папке и объясни, какие файлы за что отвечают, ничего пока не меняя.'
+        },
+        {
+          stageId: 30,
+          done: false,
+          text: 'Работа через терминал и базовая гигиена безопасности (никаких паролей, токенов и чужих ПДн в бесплатные модели)',
+          note: 'Секреты хранить только в `.env` (добавленном в `.gitignore`), перед отправкой логов и конфигов заменять ключи на заглушки.',
+          url: '',
+          prompt: 'Проверь текущий проект на утечки секретов (.env, ключи API, токены, пароли) и подскажи, что нужно добавить в .gitignore.'
+        },
+
+        // Модуль 2: Интервью вместо «промпта в одну строку»
+        {
+          stageId: 31,
+          done: false,
+          text: 'Правило «Не отдавать агенту принятие решений»: запускать интервью (требования, ограничения, стек, критерии готовности)',
+          note: 'Перед тем как писать код, просить агента задать 3–5 уточняющих вопросов по бизнес-логике, ограничениям и формату результата.',
+          url: '',
+          prompt: 'Не пиши код сразу. Сначала изучи проект и проведи со мной короткое интервью (4–5 вопросов): требования, ограничения, стек и критерии готовности.'
+        },
+        {
+          stageId: 31,
+          done: false,
+          text: 'Разбор незнакомых технологий: просить расписать плюсы, минусы и компромиссы 2–3 вариантов',
+          note: 'Если не разбираешься в библиотеке или архитектуре, не проси «сделай как лучше» — проси сравнительную таблицу вариантов с рекомендацией.',
+          url: '',
+          prompt: 'Я не глубоко знаю эту технологию. Предложи 2–3 рабочих подхода, распиши плюсы, минусы и риски каждого, и объясни, какой вариант лучше под мою задачу.'
+        },
+
+        // Модуль 3: Внешняя память проекта
+        {
+          stageId: 32,
+          done: false,
+          text: 'Триада внешней памяти в Markdown: `SPEC.md` (что строим), `PLAN.md` (в каком порядке), `PROGRESS.md` (что сделано и что дальше)',
+          note: 'Хранить договорённости не в длинном чате, а в трёх файлах в корне проекта — так можно закрыть Antigravity, открыть Claude Code и продолжить с того же места без развала проекта.',
+          url: '',
+          prompt: 'На основе наших ответов создай в корне проекта компактные SPEC.md (требования и ограничения), PLAN.md (пошаговый план) и PROGRESS.md (текущий статус).'
+        },
+        {
+          stageId: 32,
+          done: false,
+          text: '`AGENTS.md` + `Skills`: постоянные правила проекта без «простыни»',
+          note: 'В `AGENTS.md` / `GEMINI.md` оставлять только короткие постоянные правила, а длинные инструкции под редкие задачи (релиз, дизайн-система, миграции) выносить в отдельные скиллы.',
+          url: '',
+          prompt: 'Проверь наш AGENTS.md / GEMINI.md: убери воду, оставь только критичные постоянные правила, а редкие длинные инструкции предложи вынести в Skills.'
+        },
+
+        // Модуль 4: Git как страховка и точка возврата
+        {
+          stageId: 33,
+          done: false,
+          text: 'Локальные коммиты перед каждой новой задачей как «точка сохранения»',
+          note: 'Никогда не начинать крупную правку с агентом на «грязном» рабочем дереве — сначала закоммитить рабочее состояние.',
+          url: '',
+          prompt: 'Сначала проверь git status и сделай чистый коммит текущего рабочего состояния перед началом новой задачи.'
+        },
+        {
+          stageId: 33,
+          done: false,
+          text: 'Правило контроля: «покажи, что изменил после последнего коммита, и откати, если сломалось»',
+          note: 'Использовать `git status`, `git diff --stat` и `git restore` / `git reset`, чтобы точно видеть затронутые файлы и мгновенно откатывать неудачные правки.',
+          url: '',
+          prompt: 'Покажи краткий git diff --stat после последнего коммита и перечисли все изменённые файлы. Если что-то сломалось — откати изменения к последнему коммиту.'
+        },
+
+        // Модуль 5: TDD + Независимое ревью (СУПЕР-ЦЕЛЬ)
+        {
+          stageId: 34,
+          done: false,
+          text: 'TDD-цикл: сначала агент пишет автотесты строго по `SPEC.md` (красные), и только потом код, пока не позеленеют',
+          note: 'Тесты фиксируют контракт до написания реализации, защищая от тихих регрессий и додумок модели.',
+          url: '',
+          prompt: 'Следуй TDD: сначала напиши автотесты строго по SPEC.md и запусти их, чтобы убедиться, что они падают (красные). Только после этого пиши реализацию до зелёного прогона.'
+        },
+        {
+          stageId: 34,
+          done: false,
+          text: 'Защита от «жульничества»: жёсткое правило в `AGENTS.md` не менять тесты без разрешения + проверка списка изменённых файлов',
+          note: 'Перед каждым коммитом проверять `git diff --name-only`, чтобы убедиться, что агент не ослабил assert-ы ради зелёного статуса.',
+          url: '',
+          prompt: 'Добавь в AGENTS.md запрет изменять существующие тесты без моего явного согласия и покажи список всех изменённых файлов перед коммитом.'
+        },
+        {
+          stageId: 34,
+          done: false,
+          superGoal: true,
+          text: '«Второе мнение»: открыть чистый чат (желательно другой моделью) без истории и сравнить готовый код со `SPEC.md`',
+          note: 'Свежая сессия без предвзятости рассуждений находит скрытые логические баги, граничные случаи и расхождения со спецификацией.',
+          url: '',
+          prompt: 'Прочитай SPEC.md и текущую реализацию как независимый ревьюер. Найди скрытые логические баги, пропущенные крайние случаи и любые расхождения со спецификацией.'
+        },
+
+        // Модуль 6: Проверка глазами агента (UI и браузер)
+        {
+          stageId: 35,
+          done: false,
+          text: 'Подключить глаза агенту: встроенный браузер `Antigravity` или `Playwright MCP` в `OpenCode` / `Claude Code`',
+          note: 'Не проверять вёрстку вслепую по коду — давать агенту инструмент для реального открытия страницы в браузере.',
+          url: '',
+          prompt: 'Открой проект в браузере, пройди ключевой пользовательский сценарий и проверь консоль на ошибки.'
+        },
+        {
+          stageId: 35,
+          done: false,
+          text: 'Браузерный чеклист: мобильная и десктопная вёрстка, прокликивание сценария, чистая консоль и скриншоты',
+          note: 'Просить агента переключать ширину экрана (например, 1280px и 390px), нажимать кнопки, проверять `console.error` и прикладывать скриншоты.',
+          url: '',
+          prompt: 'Проверь сайт в браузере на десктопе (1280px) и мобильном (390px): прокликай вкладки, проверь консоль на ошибки и покажи скриншоты.'
+        },
+
+        // Модуль 7: Мультиагентность и git worktree (СУПЕР-ЦЕЛЬ)
+        {
+          stageId: 36,
+          done: false,
+          text: 'Архитектура роя: агент-оркестратор + параллельные агенты в изолированных `git worktree`',
+          note: 'Каждый агент работает в своей изолированной рабочей папке Git, поэтому параллельные задачи не перезатирают файлы друг друга.',
+          url: '',
+          prompt: 'Разбей задачу на независимые подзадачи и предложи схему параллельной работы через git worktree без конфликтов по файлам.'
+        },
+        {
+          stageId: 36,
+          done: false,
+          superGoal: true,
+          text: 'Финальное слияние веток и общий прогон тестов после параллельной работы',
+          note: 'После завершения веток оркестратор сливает изменения, разрешает конфликты и запускает полный набор тестов + проверку UI.',
+          url: '',
+          prompt: 'Слей готовые ветки worktree в основную, проверь конфликты и запусти общий прогон всех тестов.'
+        },
+        {
+          stageId: 36,
+          done: false,
+          text: 'Инженерная трезвость: понимать, когда рой и `git worktree` лишние (для перекраски одной кнопки хватит 1 агента)',
+          note: 'Мультиагентность окупается на независимых модулях (бэкенд + фронтенд + тесты), но только замедляет работу на мелких точечных правках.',
+          url: '',
+          prompt: 'Оцени текущую задачу: оправдан ли здесь параллельный запуск агентов в git worktree или быстрее и чище выполнить её одним агентом?'
+        }
       ];
 
       var SQL_SEED_ITEMS = [
@@ -3805,6 +4052,62 @@
               ]
             }
           ]
+        },
+        {
+          id: 'vibe-external-memory',
+          tag: 'Вайбкодинг',
+          tags: ['SPEC.md', 'PLAN.md', 'PROGRESS.md', 'AGENTS.md', 'Skills'],
+          title: 'Триада внешней памяти: как не терять контекст и менять агентов',
+          blocks: [
+            {
+              type: 'p',
+              text: 'Длинный чат быстро «забывает» договорённости. Выноси память проекта в три коротких Markdown-файла в корне репозитория:'
+            },
+            {
+              type: 'ol',
+              items: [
+                '`SPEC.md` — что должно получиться: требования, ограничения и критерии готовности.',
+                '`PLAN.md` — в каком порядке строим фичу и какие файлы трогаем.',
+                '`PROGRESS.md` — что уже сделано, что проверено и какой следующий шаг.'
+              ]
+            },
+            {
+              type: 'summary',
+              text: 'Постоянные правила держи в коротком `AGENTS.md` / `GEMINI.md`, а длинные инструкции под редкие задачи (релиз, дизайн) выноси в `Skills`. Так можно закрыть `Antigravity`, открыть `Claude Code` и продолжить с того же места.'
+            }
+          ]
+        },
+        {
+          id: 'vibe-tdd-second-opinion',
+          tag: 'Качество кода',
+          tags: ['TDD', 'SPEC.md', 'AGENTS.md', 'git diff', 'Second Opinion'],
+          title: 'Анти-читерский TDD и правило «Второго мнения»',
+          blocks: [
+            {
+              type: 'ul',
+              items: [
+                'Сначала агент пишет автотесты строго по `SPEC.md` (они должны упасть — красные), и только потом пишет код, пока тесты не позеленеют.',
+                'Зафиксируй в `AGENTS.md` жёсткое правило: **не менять тесты без разрешения**, и перед коммитом проверяй `git diff --name-only`, чтобы агент не ослабил проверки.',
+                'После реализации открой чистый чат (желательно другой моделью) без истории рассуждений и попроси сравнить код со `SPEC.md` на скрытые логические баги.'
+              ]
+            }
+          ]
+        },
+        {
+          id: 'vibe-worktree-matrix',
+          tag: 'Мультиагентность',
+          tags: ['git worktree', 'Оркестратор', 'Playwright MCP', 'Git'],
+          title: 'Когда нужен git worktree, а когда хватит одного агента',
+          blocks: [
+            {
+              type: 'ul',
+              items: [
+                'Используй `git worktree` + оркестратора, когда есть 2–4 независимых куска работы (например, API, UI и набор тестов), чтобы параллельные агенты не перезатирали файлы друг друга.',
+                'После слияния веток всегда запускай общий прогон тестов и проверку UI глазами агента (встроенный браузер `Antigravity` или `Playwright MCP`) на десктопе и мобильном.',
+                'Не усложняй: для правки одной кнопки, мелкого бага или линейного шага один агент и локальный `git commit` работают быстрее и надёжнее.'
+              ]
+            }
+          ]
         }
       ];
 
@@ -4068,6 +4371,36 @@
             var stageTasks = tasks.filter(function (t) { return t.stageId === 13; });
             return stageTasks.length > 0 && stageTasks.every(function (t) { return t.done; });
           }
+        },
+        {
+          id: 'memory-keeper',
+          title: 'Хранитель Памяти',
+          desc: 'Освоена внешняя память проекта (SPEC.md, PLAN.md, PROGRESS.md, AGENTS.md + Skills).',
+          superGoal: false,
+          check: function (tasks) {
+            var stageTasks = tasks.filter(function (t) { return t.stageId === 32; });
+            return stageTasks.length > 0 && stageTasks.every(function (t) { return t.done; });
+          }
+        },
+        {
+          id: 'tdd-shield',
+          title: 'Щит Тестов',
+          desc: 'Покорён Модуль 5: анти-читерский TDD и независимое ревью «Второе мнение».',
+          superGoal: true,
+          check: function (tasks) {
+            var stageTasks = tasks.filter(function (t) { return t.stageId === 34; });
+            return stageTasks.length > 0 && stageTasks.every(function (t) { return t.done; });
+          }
+        },
+        {
+          id: 'agent-lord',
+          title: 'Владыка Агентов',
+          desc: 'Пройдены все 7 модулей курса «Инженерный вайбкодинг»!',
+          superGoal: true,
+          check: function (tasks) {
+            var stageTasks = tasks.filter(function (t) { return t.stageId >= 30 && t.stageId <= 36; });
+            return stageTasks.length > 0 && stageTasks.every(function (t) { return t.done; });
+          }
         }
       ];
 
@@ -4110,6 +4443,7 @@
         trackButtons: document.querySelectorAll('.track-btn'),
         ratioBackend: document.getElementById('ratio-backend'),
         ratioSqlBase: document.getElementById('ratio-sql-base'),
+        ratioVibecoding: document.getElementById('ratio-vibecoding'),
         sqlSubtabs: document.getElementById('sql-subtabs'),
         sqlSubtabButtons: document.querySelectorAll('.sql-subtab-btn'),
         ratioSqlCombat: document.getElementById('ratio-sql-combat'),
@@ -4721,6 +5055,10 @@
         return mapSeedList(SQL_SEED_ITEMS, 'sql');
       }
 
+      function buildVibecodingSeedTasks() {
+        return mapSeedList(VIBECODING_SEED_ITEMS, 'vc');
+      }
+
       function migrateSqlCurriculumIfNeeded(tasks) {
         var hasNewSql = tasks.some(function (t) {
           return t.stageId >= 20 && t.stageId <= 25;
@@ -4730,10 +5068,24 @@
         }
         var preserved = tasks.filter(function (t) {
           if (t.stageId >= 10 && t.stageId <= 13) { return true; }
+          if (t.stageId >= 30 && t.stageId <= 36) { return true; }
           return t.id.indexOf('seed-') !== 0;
         });
         return {
           tasks: preserved.concat(buildSqlTrackSeedTasks()),
+          migrated: true
+        };
+      }
+
+      function migrateVibecodingCurriculumIfNeeded(tasks) {
+        var hasVibecoding = tasks.some(function (t) {
+          return t.stageId >= 30 && t.stageId <= 36;
+        });
+        if (hasVibecoding) {
+          return { tasks: tasks, migrated: false };
+        }
+        return {
+          tasks: tasks.concat(buildVibecodingSeedTasks()),
           migrated: true
         };
       }
@@ -4758,7 +5110,7 @@
         } catch (err) {
           customLegacy = [];
         }
-        return backendTasks.concat(buildSqlTrackSeedTasks(), customLegacy);
+        return backendTasks.concat(buildSqlTrackSeedTasks(), buildVibecodingSeedTasks(), customLegacy);
       }
 
       function isValidStageId(val) {
@@ -4842,8 +5194,9 @@
           var normalized = normalizeTaskList(list);
           if (normalized !== null) {
             var res = migrateSqlCurriculumIfNeeded(normalized);
-            state.tasks = res.tasks;
-            if (res.migrated) {
+            var resVc = migrateVibecodingCurriculumIfNeeded(res.tasks);
+            state.tasks = resVc.tasks;
+            if (res.migrated || resVc.migrated) {
               saveTasks();
             }
             return;
@@ -5239,7 +5592,7 @@
             var stageChip = document.createElement('span');
             stageChip.className = 'task-stage-chip';
             var trackPrefix = options.showTrackPrefix
-              ? (stage.track === 'backend' ? 'Бэкенд · ' : 'SQL/База · ')
+              ? (stage.track === 'backend' ? 'Бэкенд · ' : (stage.track === 'vibecoding' ? 'Вайбкодинг · ' : 'SQL/База · '))
               : '';
             stageChip.textContent = trackPrefix + stage.rune + ' · ' + stage.label + ' · ' + stage.title;
             submeta.appendChild(stageChip);
@@ -5472,11 +5825,15 @@
       }
 
       function renderTrackSwitcher() {
-        var beDone = 0, beTotal = 0, sqlDone = 0, sqlTotal = 0;
+        var beDone = 0, beTotal = 0, sqlDone = 0, sqlTotal = 0, vcDone = 0, vcTotal = 0;
         state.tasks.forEach(function (t) {
-          if (getStageTrack(t.stageId) === 'backend') {
+          var tr = getStageTrack(t.stageId);
+          if (tr === 'backend') {
             beTotal++;
             if (t.done) { beDone++; }
+          } else if (tr === 'vibecoding') {
+            vcTotal++;
+            if (t.done) { vcDone++; }
           } else {
             sqlTotal++;
             if (t.done) { sqlDone++; }
@@ -5484,6 +5841,7 @@
         });
         els.ratioBackend.textContent = beDone + '/' + beTotal;
         els.ratioSqlBase.textContent = sqlDone + '/' + sqlTotal;
+        if (els.ratioVibecoding) { els.ratioVibecoding.textContent = vcDone + '/' + vcTotal; }
         els.trackButtons.forEach(function (btn) {
           btn.setAttribute('aria-selected', String(btn.dataset.track === state.activeTrack));
         });
@@ -5605,7 +5963,9 @@
       }
 
       function renderConceptCard() {
-        if (state.activeTrack !== 'backend') {
+        var isBackend = state.activeTrack === 'backend';
+        var isVibe = state.activeTrack === 'vibecoding';
+        if (!isBackend && !isVibe) {
           els.backendConcept.hidden = true;
           return;
         }
@@ -5617,7 +5977,9 @@
 
         var title = document.createElement('h2');
         title.className = 'concept-title';
-        title.textContent = 'Коммерческий Python-бэкенд: Парсинг → aiogram 3 → FastAPI → Telegram Mini Apps';
+        title.textContent = isBackend
+          ? 'Коммерческий Python-бэкенд: Парсинг → aiogram 3 → FastAPI → Telegram Mini Apps'
+          : 'Инженерный вайбкодинг: 7 ступеней работы с кодинг-агентами';
 
         head.appendChild(title);
         head.appendChild(createOliveSprigSvg('concept-olive'));
@@ -5629,20 +5991,24 @@
         goalBox.className = 'concept-item';
         var goalLabel = document.createElement('span');
         goalLabel.className = 'concept-item-label';
-        goalLabel.textContent = 'Цель пути';
+        goalLabel.textContent = isBackend ? 'Цель пути' : 'Главная идея';
         goalBox.appendChild(goalLabel);
         goalBox.appendChild(document.createTextNode(
-          'За 3–3,5 месяца (в темпе 1,5–2 часа в день по правилу Парето 80/20 + практика с нейронками) выйти на уровень коммерческой разработки: парсеры, Telegram-боты, бэкенд и связка с Telegram Mini Apps (в паре с фронтенд-разработчиком).'
+          isBackend
+            ? 'За 3–3,5 месяца (в темпе 1,5–2 часа в день по правилу Парето 80/20 + практика с нейронками) выйти на уровень коммерческой разработки: парсеры, Telegram-боты, бэкенд и связка с Telegram Mini Apps (в паре с фронтенд-разработчиком).'
+            : 'Перейти от хаотичной копипасты из веб-чатов к системной инженерной разработке с агентами (Antigravity, OpenCode, Codex, Claude Code): решения принимаешь ты, память живёт в Markdown, а качество страхуют Git, TDD и браузерные проверки.'
         ));
 
         var orderBox = document.createElement('div');
         orderBox.className = 'concept-item';
         var orderLabel = document.createElement('span');
         orderLabel.className = 'concept-item-label';
-        orderLabel.textContent = 'Принцип порядка';
+        orderLabel.textContent = isBackend ? 'Принцип порядка' : 'Триада контроля';
         orderBox.appendChild(orderLabel);
         orderBox.appendChild(document.createTextNode(
-          'Строго последовательно от самого короткого к самому объёмному (Парсинг → aiogram 3 → FastAPI), без параллельного изучения aiogram и FastAPI, чтобы технологии наслаивались друг на друга (HTTP/JSON → async/БД → полноценный REST API).'
+          isBackend
+            ? 'Строго последовательно от самого короткого к самому объёмному (Парсинг → aiogram 3 → FastAPI), без параллельного изучения aiogram и FastAPI, чтобы технологии наслаивались друг на друга (HTTP/JSON → async/БД → полноценный REST API).'
+            : 'Интервью до кода → внешняя память (SPEC.md / PLAN.md / PROGRESS.md) → локальный Git-коммит → красные тесты (TDD) + независимое ревью → проверка UI глазами агента.'
         ));
 
         grid.appendChild(goalBox);
@@ -5651,26 +6017,33 @@
         var pipeline = document.createElement('div');
         pipeline.className = 'pipeline-bar';
 
-        getStagesForTrack('backend').forEach(function (stage) {
+        var trackStages = getStagesForTrack(isBackend ? 'backend' : 'vibecoding');
+        trackStages.forEach(function (stage, idx) {
           var stageTasks = state.tasks.filter(function (t) { return t.stageId === stage.id; });
           var isDone = stageTasks.length > 0 && stageTasks.every(function (t) { return t.done; });
 
           var step = document.createElement('span');
           step.className = 'pipeline-step' + (isDone ? ' is-complete' : '');
-          step.textContent = stage.rune + ' · ' + stage.shortName + ' (' + stage.dates + ')';
+          step.textContent = isBackend
+            ? (stage.rune + ' · ' + stage.shortName + ' (' + stage.dates + ')')
+            : (stage.rune + ' · ' + stage.shortName);
           pipeline.appendChild(step);
 
-          var arrow = document.createElement('span');
-          arrow.className = 'pipeline-arrow';
-          arrow.setAttribute('aria-hidden', 'true');
-          arrow.textContent = '→';
-          pipeline.appendChild(arrow);
+          if (isBackend || idx < trackStages.length - 1) {
+            var arrow = document.createElement('span');
+            arrow.className = 'pipeline-arrow';
+            arrow.setAttribute('aria-hidden', 'true');
+            arrow.textContent = '→';
+            pipeline.appendChild(arrow);
+          }
         });
 
-        var targetStep = document.createElement('span');
-        targetStep.className = 'pipeline-step is-target';
-        targetStep.textContent = 'Telegram Mini Apps';
-        pipeline.appendChild(targetStep);
+        if (isBackend) {
+          var targetStep = document.createElement('span');
+          targetStep.className = 'pipeline-step is-target';
+          targetStep.textContent = 'Telegram Mini Apps';
+          pipeline.appendChild(targetStep);
+        }
 
         els.backendConcept.appendChild(head);
         els.backendConcept.appendChild(grid);
@@ -5975,10 +6348,6 @@
       }
 
       function renderGuidesSection() {
-        if (state.activeTrack !== 'backend') {
-          els.guidesSection.hidden = true;
-          return;
-        }
         els.guidesSection.hidden = false;
         els.guidesSection.textContent = '';
 
