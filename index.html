@@ -495,7 +495,7 @@
     /* Track Switcher */
     .track-switcher {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 8px;
       background-color: var(--surface-parchment);
       border: 1px solid var(--border);
@@ -507,28 +507,45 @@
       background: transparent;
       border: 1px solid transparent;
       border-radius: 9px;
-      padding: 10px 14px;
-      font-size: 13px;
+      padding: 9px 11px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--text-muted);
       display: inline-flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
+      text-align: left;
       transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .track-btn-label {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       min-width: 0;
+    }
+
+    .track-btn-label span {
+      line-height: 1.25;
     }
 
     .track-btn-label svg {
       width: 16px;
       height: 16px;
       flex: 0 0 auto;
+    }
+
+    .track-ratio.is-compass {
+      color: var(--aegean);
+      background-color: var(--aegean-bg);
+      border-color: var(--aegean-border);
+    }
+
+    @media (max-width: 860px) {
+      .track-switcher {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     .track-btn:hover {
@@ -1393,6 +1410,102 @@
       font-weight: 600;
     }
 
+    /* 3-Block Module Structure (Theory -> Tasks -> Materials) */
+    .stage-theory-box {
+      padding: 13px 16px;
+      background-color: var(--surface-parchment);
+      border-bottom: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+    }
+
+    .stage-block-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--terracotta);
+      margin-bottom: 6px;
+    }
+
+    .stage-theory-text {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.58;
+      color: var(--text);
+    }
+
+    .stage-tasks-label {
+      padding: 9px 16px 4px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--aegean);
+      background-color: var(--surface);
+    }
+
+    .stage-materials-box {
+      padding: 12px 16px 14px;
+      background-color: var(--surface-parchment);
+      border-top: 1px solid var(--border);
+    }
+
+    .stage-materials-list {
+      list-style: none;
+      margin: 6px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .stage-material-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--aegean-border);
+      background-color: var(--surface);
+      color: var(--aegean);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.35;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+      max-width: 100%;
+    }
+
+    .stage-material-link:hover {
+      background-color: var(--aegean-bg);
+      border-color: var(--aegean);
+      transform: translateX(2px);
+    }
+
+    .stage-material-link svg {
+      width: 15px;
+      height: 15px;
+      flex: 0 0 auto;
+    }
+
+    .stage-material-link span {
+      min-width: 0;
+      word-break: break-word;
+    }
+
+    .stage-material-ext {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.72;
+      flex: 0 0 auto;
+    }
+
     .task-group-heading {
       padding: 7px 16px;
       font-family: var(--font-mono);
@@ -1898,6 +2011,629 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+    }
+
+    /* Useful Videos Grid inside «Полезное» */
+    .video-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .video-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px 15px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .video-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .video-card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .video-card-author {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--terracotta);
+      background-color: var(--terracotta-bg);
+      border: 1px solid var(--terracotta-border);
+      border-radius: 999px;
+      padding: 2px 9px;
+    }
+
+    .video-card-kind {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--aegean);
+      background-color: var(--aegean-bg);
+      border: 1px solid var(--aegean-border);
+      border-radius: 999px;
+      padding: 2px 8px;
+    }
+
+    .video-card-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    .video-card-desc {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.52;
+      color: var(--text-muted);
+      flex: 1 1 auto;
+    }
+
+    .video-card-btn {
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      background-color: var(--aegean);
+      color: #FCFBF7;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+
+    .video-card-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .video-card-btn svg {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 auto;
+    }
+
+    .guides-sublabel {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+      margin: 4px 0 8px;
+    }
+
+    /* ============================================================
+       STRATEGIC PATH TAB («Путь» — Santorini Marble Route Map)
+       ============================================================ */
+    .strategic-path-view {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .strategic-path-view[hidden] {
+      display: none;
+    }
+
+    .path-hero-card {
+      background: linear-gradient(160deg, var(--surface) 0%, var(--surface-parchment) 100%);
+      border: 1px solid var(--gold-border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .path-hero-body {
+      padding: 20px 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .path-hero-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .path-hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--aegean);
+      margin-bottom: 5px;
+    }
+
+    .path-hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 27px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      line-height: 1.18;
+      color: var(--text);
+    }
+
+    .path-hero-subtitle {
+      margin: 6px 0 0;
+      font-size: 14px;
+      line-height: 1.58;
+      color: var(--text-muted);
+      max-width: 72ch;
+    }
+
+    .path-antiscope {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background-color: var(--surface);
+      border: 1px solid var(--terracotta-border);
+      border-left: 4px solid var(--terracotta);
+      box-shadow: 0 2px 10px rgba(43, 35, 29, 0.04);
+    }
+
+    .path-antiscope-badge {
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--terracotta);
+      background-color: var(--terracotta-bg);
+      border: 1px solid var(--terracotta-border);
+      border-radius: 999px;
+      padding: 2px 10px;
+    }
+
+    .path-antiscope-text {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .path-timeline {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .path-stage-row {
+      display: flex;
+      align-items: stretch;
+      gap: 14px;
+      padding-bottom: 18px;
+    }
+
+    .path-stage-row:last-child {
+      padding-bottom: 0;
+    }
+
+    .path-stage-row:last-child .timeline-line {
+      display: none;
+    }
+
+    .path-stage-card {
+      flex: 1 1 auto;
+      min-width: 0;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .path-stage-card.is-focus {
+      border-color: var(--aegean-border);
+    }
+
+    .path-stage-header {
+      padding: 14px 18px 12px;
+      background-color: var(--surface-parchment);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .path-stage-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--terracotta);
+      margin-bottom: 4px;
+    }
+
+    .path-stage-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .path-status-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      color: var(--text-muted);
+    }
+
+    .path-status-pill.is-focus {
+      color: var(--aegean);
+      background-color: var(--aegean-bg);
+      border-color: var(--aegean-border);
+    }
+
+    .path-stage-body {
+      padding: 14px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .path-stage-goal {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .path-pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .path-pillar-card {
+      background-color: var(--surface-parchment);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--gold-border);
+      border-radius: 13px;
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .path-pillar-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .path-pillar-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .path-pillar-num {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--aegean);
+      background-color: var(--surface);
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 1px 4px rgba(43, 35, 29, 0.07);
+      flex: 0 0 26px;
+    }
+
+    .path-pillar-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    .path-pillar-desc {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.54;
+      color: var(--text-muted);
+    }
+
+    .path-milestone-box {
+      background: linear-gradient(135deg, rgba(27, 79, 138, 0.05) 0%, rgba(200, 155, 60, 0.1) 100%);
+      border: 1px solid var(--gold-border);
+      border-left: 4px solid var(--gold);
+      border-radius: 13px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .path-milestone-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .path-milestone-letter {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #FCFBF7;
+      background-color: var(--aegean);
+      border: 1.5px solid var(--gold);
+      flex: 0 0 26px;
+    }
+
+    .path-milestone-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--text);
+    }
+
+    .path-level-pill {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--aegean);
+      background-color: var(--surface);
+      border: 1px solid var(--aegean-border);
+      border-radius: 999px;
+      padding: 2px 10px;
+    }
+
+    .path-milestone-summary {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.52;
+      color: var(--text);
+    }
+
+    .path-examples-list {
+      list-style: none;
+      margin: 2px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .path-examples-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 12.8px;
+      line-height: 1.48;
+      color: var(--text);
+    }
+
+    .path-examples-list li::before {
+      content: '✦';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--gold);
+      font-size: 11px;
+    }
+
+    .path-branches-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .path-branch-card {
+      background-color: var(--surface-parchment);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--border-strong);
+      border-radius: 15px;
+      padding: 16px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      box-shadow: 0 2px 10px rgba(43, 35, 29, 0.04);
+    }
+
+    .path-branch-card.is-favorite {
+      border-color: var(--gold-border);
+      border-top: 3.5px solid var(--aegean);
+      background: linear-gradient(180deg, rgba(200, 155, 60, 0.09) 0%, var(--surface-parchment) 45%);
+    }
+
+    .path-branch-tag {
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      color: var(--text-muted);
+    }
+
+    .path-branch-card.is-favorite .path-branch-tag {
+      color: var(--aegean);
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(200, 155, 60, 0.24), rgba(27, 79, 138, 0.14));
+    }
+
+    .path-branch-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.24;
+      color: var(--text);
+    }
+
+    .path-branch-subblocks {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .path-branch-detail {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .path-branch-detail.is-outcome {
+      border-color: var(--gold-border);
+      background: linear-gradient(135deg, var(--surface) 0%, rgba(200, 155, 60, 0.08) 100%);
+    }
+
+    .path-branch-detail-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .path-subletter {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--aegean);
+      background-color: var(--aegean-bg);
+      border: 1px solid var(--aegean-border);
+      flex: 0 0 21px;
+    }
+
+    .path-branch-detail.is-outcome .path-subletter {
+      color: #FCFBF7;
+      background-color: var(--aegean);
+      border-color: var(--gold);
+    }
+
+    .path-branch-detail-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--aegean);
+    }
+
+    .path-branch-detail-text {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.52;
+      color: var(--text);
+    }
+
+    .path-bottom-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .path-footer-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 17px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .path-footer-card.is-sidequest {
+      border-top: 3px solid var(--olive);
+    }
+
+    .path-footer-card.is-principle {
+      border-top: 3px solid var(--gold);
+    }
+
+    .path-footer-badge {
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--olive);
+      background-color: var(--olive-bg);
+      border: 1px solid var(--olive-border);
+      border-radius: 999px;
+      padding: 2px 9px;
+    }
+
+    .path-footer-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .path-footer-text {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
     }
 
     .guide-card {
@@ -2760,6 +3496,28 @@
         grid-template-columns: 1fr;
       }
 
+      .video-cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .path-pillars-grid,
+      .path-branches-grid,
+      .path-bottom-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .path-stage-row {
+        gap: 8px;
+        padding-bottom: 12px;
+      }
+
+      .path-hero-body,
+      .path-stage-header,
+      .path-stage-body {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
       .controls-bar {
         flex-direction: column;
         align-items: stretch;
@@ -3044,7 +3802,18 @@
           </svg>
           <span>Инженерный вайбкодинг</span>
         </span>
-        <span class="track-ratio" id="ratio-vibecoding">0/16</span>
+        <span class="track-ratio" id="ratio-vibecoding">0/17</span>
+      </button>
+      <button class="track-btn" type="button" data-track="path" aria-selected="false">
+        <span class="track-btn-label">
+          <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="6.8" stroke="currentColor" stroke-width="1.4"/>
+            <polygon points="11.8,6.2 10.1,10.1 6.2,11.8 7.9,7.9" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" fill="none"/>
+            <circle cx="9" cy="9" r="0.9" fill="currentColor"/>
+          </svg>
+          <span>Путь</span>
+        </span>
+        <span class="track-ratio is-compass">Карта</span>
       </button>
     </nav>
 
@@ -3079,7 +3848,7 @@
     <section class="concept-card" id="backend-concept" aria-label="Общая концепция блока"></section>
 
     <!-- Controls Bar -->
-    <section class="controls-bar" aria-label="Навигация и добавление задач">
+    <section class="controls-bar" id="controls-bar" aria-label="Навигация и добавление задач">
       <div class="tabs" role="tablist" aria-label="Разделы дорожной карты">
         <button class="tab-btn" type="button" role="tab" id="tab-upcoming" data-tab="upcoming" aria-selected="true">
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -3165,6 +3934,9 @@
 
     <!-- Main Timeline / Task View -->
     <main class="task-view" id="task-view" aria-live="polite"></main>
+
+    <!-- Strategic Path View («Путь») -->
+    <section class="strategic-path-view" id="strategic-path-view" hidden aria-label="Стратегическая карта маршрута"></section>
 
     <!-- Reference Guides Section -->
     <section class="guides-section" id="guides-section" aria-label="Практические гайды и бизнес-фишки"></section>
@@ -3476,7 +4248,13 @@
           title: 'От веб-чата к кодинг-агенту',
           dates: 'Ступень 1',
           warning: '',
-          outcome: 'работа с агентом прямо в папке проекта через терминал и строгая гигиена секретов.'
+          theory: 'Вместо копипасты кода из браузера агент работает прямо в папке проекта через терминал — сам читает файлы, запускает код и видит ошибки. Важно соблюдать гигиену безопасности: не отправлять пароли и чужие данные в бесплатные модели.',
+          materials: [
+            { type: 'video', label: 'Видео (0:28 — Из чата к агенту и выбор инструментов)', url: 'https://www.youtube.com/watch?v=pqLbWS4YAB4&t=28s' },
+            { type: 'doc', label: 'Документация OpenCode', url: 'https://opencode.ai/docs/' },
+            { type: 'doc', label: 'Скачать Node.js', url: 'https://nodejs.org/en/download' }
+          ],
+          outcome: ''
         },
         {
           id: 31,
@@ -3484,10 +4262,14 @@
           rune: 'Β',
           label: 'Модуль 2',
           shortName: 'Интервью',
-          title: 'Интервью вместо «промпта в одну строку»',
+          title: 'Интервью до первой строки кода',
           dates: 'Ступень 2',
           warning: '',
-          outcome: 'архитектурные решения остаются за тобой, а агент помогает взвесить плюсы и минусы.'
+          theory: 'Промпт из одной строки заставляет агента додумывать требования за тебя. Вместо этого сначала просим агента провести интервью: задать вопросы про функции, ограничения, стек и критерии готовности.',
+          materials: [
+            { type: 'video', label: 'Видео (3:43 — Интервью до первой строки кода)', url: 'https://www.youtube.com/watch?v=pqLbWS4YAB4&t=223s' }
+          ],
+          outcome: ''
         },
         {
           id: 32,
@@ -3495,10 +4277,16 @@
           rune: 'Γ',
           label: 'Модуль 3',
           shortName: 'Память MD',
-          title: 'Внешняя память проекта (борьба с контекстным окном)',
+          title: 'Внешняя память проекта (SPEC, PLAN, PROGRESS, AGENTS)',
           dates: 'Ступень 3',
           warning: '',
-          outcome: 'связка SPEC.md + PLAN.md + PROGRESS.md и компактный AGENTS.md + Skills позволяют безболезненно менять агентов.'
+          theory: 'Контекстное окно нейросети ограничено, и в длинных чатах она забывает договорённости. Хранение правил и статуса в Markdown-файлах прямо в папке проекта позволяет переключаться между моделями (например, с Antigravity на Claude Code) без потери контекста.',
+          materials: [
+            { type: 'video', label: 'Видео (4:32 — SPEC.md и PLAN.md)', url: 'https://www.youtube.com/watch?v=pqLbWS4YAB4&t=272s' },
+            { type: 'video', label: 'Видео (5:25 — Контекст и PROGRESS.md)', url: 'https://www.youtube.com/watch?v=pqLbWS4YAB4&t=325s' },
+            { type: 'video', label: 'Видео (6:54 — AGENTS.md и скиллы)', url: 'https://www.youtube.com/watch?v=pqLbWS4YAB4&t=414s' }
+          ],
+          outcome: ''
         },
         {
           id: 33,
@@ -3506,10 +4294,15 @@
           rune: 'Δ',
           label: 'Модуль 4',
           shortName: 'Git-страховка',
-          title: 'Git как страховка и точка возврата',
+          title: 'Git как точка возврата',
           dates: 'Ступень 4',
           warning: '',
-          outcome: 'любой неудачный эксперимент откатывается за 5 секунд к чистому локальному коммиту.'
+          theory: 'Файлы спасают от потери памяти, но не от ситуации, когда агент случайно сломал уже рабочий код. Локальные коммиты в Git перед каждой новой задачей дают мгновенный откат к стабильной версии.',
+          materials: [
+            { type: 'video', label: 'Видео (7:47 — Git: точка возврата)', url: 'https://www.youtube.com/watch?v=pqLbWS4YAB4&t=467s' },
+            { type: 'doc', label: 'Установка Git', url: 'https://git-scm.com/install/' }
+          ],
+          outcome: ''
         },
         {
           id: 34,
@@ -3518,21 +4311,32 @@
           rune: 'Θ',
           label: 'Модуль 5',
           shortName: 'TDD + Ревью',
-          title: 'TDD (сначала тесты, потом код) + Независимое ревью',
+          title: 'Автотесты (TDD) и независимое ревью',
           dates: 'Ступень 5 · Супер-цель',
-          warning: 'Жёсткое правило: агент не имеет права править тесты без твоего явного разрешения!',
-          outcome: 'зелёные автотесты строго по SPEC.md и независимый аудит логических багов вторым мнением.'
+          warning: '',
+          theory: 'Фраза агента «всё работает» ничего не гарантирует. Подход TDD (сначала пишем тесты по SPEC.md, потом код) и проверка готового кода в новом чистом чате другим агентом ловят скрытые логические баги.',
+          materials: [
+            { type: 'video', label: 'Видео (9:05 — Тесты и подход TDD)', url: 'https://www.youtube.com/watch?v=pqLbWS4YAB4&t=545s' },
+            { type: 'video', label: 'Видео (11:27 — Независимое ревью вторым агентом)', url: 'https://www.youtube.com/watch?v=pqLbWS4YAB4&t=687s' }
+          ],
+          outcome: ''
         },
         {
           id: 35,
           track: 'vibecoding',
           rune: 'Φ',
           label: 'Модуль 6',
-          shortName: 'UI и браузер',
-          title: 'Проверка глазами агента (UI и браузер)',
+          shortName: 'Браузер / MCP',
+          title: 'Визуальная проверка в браузере (Playwright MCP)',
           dates: 'Ступень 6',
           warning: '',
-          outcome: 'агент сам открывает сайт в мобильной и десктопной вёрстке, кликает сценарии, проверяет консоль и приносит скриншоты.'
+          theory: 'Даже если код и тесты зелёные, интерфейс может развалиться визуально. Подключение браузера (встроенного в Antigravity или через Playwright MCP) позволяет агенту самому открыть сайт, пройти сценарий пользователя, проверить консоль и прислать скриншоты.',
+          materials: [
+            { type: 'video', label: 'Видео (12:30 — Проверка в браузере и Playwright MCP)', url: 'https://www.youtube.com/watch?v=pqLbWS4YAB4&t=750s' },
+            { type: 'doc', label: 'Документация Playwright MCP', url: 'https://playwright.dev/docs/getting-started-mcp' },
+            { type: 'doc', label: 'Подключение MCP-серверов в OpenCode', url: 'https://opencode.ai/docs/mcp-servers/' }
+          ],
+          outcome: ''
         },
         {
           id: 36,
@@ -3544,153 +4348,165 @@
           title: 'Мультиагентность и git worktree',
           dates: 'Ступень 7 · Супер-цель',
           warning: '',
-          outcome: 'умение запускать параллельных агентов в изолированных git worktree с финальным слиянием — и знать, когда это лишнее.'
+          theory: 'Для крупных независимых задач главный агент-оркестратор может раздать работу нескольким агентам параллельно в изолированных рабочих папках (git worktree), а затем объединить изменения и прогнать общие тесты.',
+          materials: [
+            { type: 'video', label: 'Видео (13:54 — Несколько агентов и git worktree)', url: 'https://www.youtube.com/watch?v=pqLbWS4YAB4&t=834s' }
+          ],
+          outcome: ''
         }
       ];
 
       var VIBECODING_SEED_ITEMS = [
-        // Модуль 1: От веб-чата к кодинг-агенту
+        // Модуль 1
         {
           stageId: 30,
           done: false,
-          text: 'Переход от копипасты из веб-чата к агентам в папке проекта (`Antigravity`, `OpenCode`, `Codex`, `Claude Code`)',
-          note: 'Работать с кодом напрямую в рабочей директории, а не перекидывать файлы руками через браузерный чат.',
+          text: 'Установить `Node.js` (версия 20+) и проверить работу терминала.',
+          note: '',
           url: '',
-          prompt: 'Проведи обзор структуры текущего проекта в рабочей папке и объясни, какие файлы за что отвечают, ничего пока не меняя.'
+          prompt: ''
         },
         {
           stageId: 30,
           done: false,
-          text: 'Работа через терминал и базовая гигиена безопасности (никаких паролей, токенов и чужих ПДн в бесплатные модели)',
-          note: 'Секреты хранить только в `.env` (добавленном в `.gitignore`), перед отправкой логов и конфигов заменять ключи на заглушки.',
+          text: 'Настроить свой основной агент (`Antigravity`) и познакомиться с альтернативами (`OpenCode` / `Claude Code`).',
+          note: '',
           url: '',
-          prompt: 'Проверь текущий проект на утечки секретов (.env, ключи API, токены, пароли) и подскажи, что нужно добавить в .gitignore.'
+          prompt: ''
         },
 
-        // Модуль 2: Интервью вместо «промпта в одну строку»
+        // Модуль 2
         {
           stageId: 31,
           done: false,
-          text: 'Правило «Не отдавать агенту принятие решений»: запускать интервью (требования, ограничения, стек, критерии готовности)',
-          note: 'Перед тем как писать код, просить агента задать 3–5 уточняющих вопросов по бизнес-логике, ограничениям и формату результата.',
+          text: 'На новом мини-проекте или фиче попросить агента провести интервью из 5–7 вопросов перед написанием кода.',
+          note: '',
           url: '',
-          prompt: 'Не пиши код сразу. Сначала изучи проект и проведи со мной короткое интервью (4–5 вопросов): требования, ограничения, стек и критерии готовности.'
+          prompt: ''
         },
         {
           stageId: 31,
           done: false,
-          text: 'Разбор незнакомых технологий: просить расписать плюсы, минусы и компромиссы 2–3 вариантов',
-          note: 'Если не разбираешься в библиотеке или архитектуре, не проси «сделай как лучше» — проси сравнительную таблицу вариантов с рекомендацией.',
+          text: 'Разобрать предложенные агентом варианты архитектуры с плюсами и минусами и утвердить итоговый выбор.',
+          note: '',
           url: '',
-          prompt: 'Я не глубоко знаю эту технологию. Предложи 2–3 рабочих подхода, распиши плюсы, минусы и риски каждого, и объясни, какой вариант лучше под мою задачу.'
+          prompt: ''
         },
 
-        // Модуль 3: Внешняя память проекта
+        // Модуль 3
         {
           stageId: 32,
           done: false,
-          text: 'Триада внешней памяти в Markdown: `SPEC.md` (что строим), `PLAN.md` (в каком порядке), `PROGRESS.md` (что сделано и что дальше)',
-          note: 'Хранить договорённости не в длинном чате, а в трёх файлах в корне проекта — так можно закрыть Antigravity, открыть Claude Code и продолжить с того же места без развала проекта.',
+          text: 'Сгенерировать с агентом `SPEC.md` (что делаем) и `PLAN.md` (в каком порядке) в папке проекта.',
+          note: '',
           url: '',
-          prompt: 'На основе наших ответов создай в корне проекта компактные SPEC.md (требования и ограничения), PLAN.md (пошаговый план) и PROGRESS.md (текущий статус).'
+          prompt: ''
         },
         {
           stageId: 32,
           done: false,
-          text: '`AGENTS.md` + `Skills`: постоянные правила проекта без «простыни»',
-          note: 'В `AGENTS.md` / `GEMINI.md` оставлять только короткие постоянные правила, а длинные инструкции под редкие задачи (релиз, дизайн-система, миграции) выносить в отдельные скиллы.',
+          text: 'Настроить ведение `PROGRESS.md` после каждого этапа работы.',
+          note: '',
           url: '',
-          prompt: 'Проверь наш AGENTS.md / GEMINI.md: убери воду, оставь только критичные постоянные правила, а редкие длинные инструкции предложи вынести в Skills.'
+          prompt: ''
+        },
+        {
+          stageId: 32,
+          done: false,
+          text: 'Создать короткий `AGENTS.md` с постоянными правилами проекта (а длинные инструкции выносить в `Skills`).',
+          note: '',
+          url: '',
+          prompt: ''
         },
 
-        // Модуль 4: Git как страховка и точка возврата
+        // Модуль 4
         {
           stageId: 33,
           done: false,
-          text: 'Локальные коммиты перед каждой новой задачей как «точка сохранения»',
-          note: 'Никогда не начинать крупную правку с агентом на «грязном» рабочем дереве — сначала закоммитить рабочее состояние.',
+          text: 'Установить `Git` и инициализировать репозиторий в учебном проекте.',
+          note: '',
           url: '',
-          prompt: 'Сначала проверь git status и сделай чистый коммит текущего рабочего состояния перед началом новой задачи.'
+          prompt: ''
         },
         {
           stageId: 33,
           done: false,
-          text: 'Правило контроля: «покажи, что изменил после последнего коммита, и откати, если сломалось»',
-          note: 'Использовать `git status`, `git diff --stat` и `git restore` / `git reset`, чтобы точно видеть затронутые файлы и мгновенно откатывать неудачные правки.',
+          text: 'Ввести правило: делать коммит перед каждой новой задачей и проверять список изменённых файлов (`git diff`).',
+          note: '',
           url: '',
-          prompt: 'Покажи краткий git diff --stat после последнего коммита и перечисли все изменённые файлы. Если что-то сломалось — откати изменения к последнему коммиту.'
+          prompt: ''
+        },
+        {
+          stageId: 33,
+          done: false,
+          text: 'Потренироваться откатывать неудачное изменение агента к последнему рабочему коммиту.',
+          note: '',
+          url: '',
+          prompt: ''
         },
 
-        // Модуль 5: TDD + Независимое ревью (СУПЕР-ЦЕЛЬ)
+        // Модуль 5
         {
           stageId: 34,
           done: false,
-          text: 'TDD-цикл: сначала агент пишет автотесты строго по `SPEC.md` (красные), и только потом код, пока не позеленеют',
-          note: 'Тесты фиксируют контракт до написания реализации, защищая от тихих регрессий и додумок модели.',
+          text: 'Попросить агента сначала написать автотесты по спецификации (убедиться, что они красные), а затем реализовать код до зелёных тестов.',
+          note: '',
           url: '',
-          prompt: 'Следуй TDD: сначала напиши автотесты строго по SPEC.md и запусти их, чтобы убедиться, что они падают (красные). Только после этого пиши реализацию до зелёного прогона.'
+          prompt: ''
         },
         {
           stageId: 34,
           done: false,
-          text: 'Защита от «жульничества»: жёсткое правило в `AGENTS.md` не менять тесты без разрешения + проверка списка изменённых файлов',
-          note: 'Перед каждым коммитом проверять `git diff --name-only`, чтобы убедиться, что агент не ослабил assert-ы ради зелёного статуса.',
+          text: 'Добавить в `AGENTS.md` запрет менять тесты без моего разрешения и проверять это перед коммитом.',
+          note: '',
           url: '',
-          prompt: 'Добавь в AGENTS.md запрет изменять существующие тесты без моего явного согласия и покажи список всех изменённых файлов перед коммитом.'
+          prompt: ''
         },
         {
           stageId: 34,
           done: false,
           superGoal: true,
-          text: '«Второе мнение»: открыть чистый чат (желательно другой моделью) без истории и сравнить готовый код со `SPEC.md`',
-          note: 'Свежая сессия без предвзятости рассуждений находит скрытые логические баги, граничные случаи и расхождения со спецификацией.',
+          text: 'Провести независимое ревью: открыть новый пустой чат и попросить сравнить код со `SPEC.md` на расхождения.',
+          note: '',
           url: '',
-          prompt: 'Прочитай SPEC.md и текущую реализацию как независимый ревьюер. Найди скрытые логические баги, пропущенные крайние случаи и любые расхождения со спецификацией.'
+          prompt: ''
         },
 
-        // Модуль 6: Проверка глазами агента (UI и браузер)
+        // Модуль 6
         {
           stageId: 35,
           done: false,
-          text: 'Подключить глаза агенту: встроенный браузер `Antigravity` или `Playwright MCP` в `OpenCode` / `Claude Code`',
-          note: 'Не проверять вёрстку вслепую по коду — давать агенту инструмент для реального открытия страницы в браузере.',
+          text: 'Проверить свой проект через браузер агента на десктопном и мобильном экране с отчётом по ошибкам консоли.',
+          note: '',
           url: '',
-          prompt: 'Открой проект в браузере, пройди ключевой пользовательский сценарий и проверь консоль на ошибки.'
+          prompt: ''
         },
         {
           stageId: 35,
           done: false,
-          text: 'Браузерный чеклист: мобильная и десктопная вёрстка, прокликивание сценария, чистая консоль и скриншоты',
-          note: 'Просить агента переключать ширину экрана (например, 1280px и 390px), нажимать кнопки, проверять `console.error` и прикладывать скриншоты.',
+          text: 'Разобраться, как подключается `Playwright MCP` для внешних агентов (`OpenCode` / `Claude Code`).',
+          note: '',
           url: '',
-          prompt: 'Проверь сайт в браузере на десктопе (1280px) и мобильном (390px): прокликай вкладки, проверь консоль на ошибки и покажи скриншоты.'
+          prompt: ''
         },
 
-        // Модуль 7: Мультиагентность и git worktree (СУПЕР-ЦЕЛЬ)
+        // Модуль 7
         {
           stageId: 36,
           done: false,
-          text: 'Архитектура роя: агент-оркестратор + параллельные агенты в изолированных `git worktree`',
-          note: 'Каждый агент работает в своей изолированной рабочей папке Git, поэтому параллельные задачи не перезатирают файлы друг друга.',
+          text: 'Понять, когда мультиагентность реально оправдана (большие независимые модули), а когда вредна (мелкие правки).',
+          note: '',
           url: '',
-          prompt: 'Разбей задачу на независимые подзадачи и предложи схему параллельной работы через git worktree без конфликтов по файлам.'
+          prompt: ''
         },
         {
           stageId: 36,
           done: false,
           superGoal: true,
-          text: 'Финальное слияние веток и общий прогон тестов после параллельной работы',
-          note: 'После завершения веток оркестратор сливает изменения, разрешает конфликты и запускает полный набор тестов + проверку UI.',
+          text: 'Протестировать разделение 2–3 независимых задач между агентами с последующим слиянием и проверкой тестами.',
+          note: '',
           url: '',
-          prompt: 'Слей готовые ветки worktree в основную, проверь конфликты и запусти общий прогон всех тестов.'
-        },
-        {
-          stageId: 36,
-          done: false,
-          text: 'Инженерная трезвость: понимать, когда рой и `git worktree` лишние (для перекраски одной кнопки хватит 1 агента)',
-          note: 'Мультиагентность окупается на независимых модулях (бэкенд + фронтенд + тесты), но только замедляет работу на мелких точечных правках.',
-          url: '',
-          prompt: 'Оцени текущую задачу: оправдан ли здесь параллельный запуск агентов в git worktree или быстрее и чище выполнить её одним агентом?'
+          prompt: ''
         }
       ];
 
@@ -3999,6 +4815,166 @@
         }
       ];
 
+      const STRATEGIC_PATH_DATA = {
+        title: "Основной путь: Стратегия восхождения",
+        subtitle: "Сначала прокачка персонажа и первые деньги на Python + SQL, затем — выбор тяжёлого класса под рынок и цели.",
+        antiScopeRule: {
+          badge: "Принцип отсечения",
+          text: "Фронтенд ради фронтенда (HTML, CSS, JS, TypeScript) не учим — визуал и интерфейсы делегируем ИИ-агентам. Время тратим только на логику, данные, архитектуру и серверную часть."
+        },
+        stages: [
+          {
+            id: "stage-1",
+            step: "ЭТАП 1 · СЕЙЧАС → ПЕРВЫЕ ДЕНЬГИ",
+            name: "Фундамент, который кормит",
+            status: "Активный фокус",
+            goal: "Выйти на стабильный доход и независимость, не превращаясь в «вайбкодера без базы».",
+            pillars: [
+              {
+                letter: "А",
+                title: "Python (руками, до уверенности)",
+                desc: "ООП, асинхронность (asyncio), работа с API, Pydantic, автотесты (pytest), FastAPI и Telegram-боты (aiogram 3)."
+              },
+              {
+                letter: "Б",
+                title: "SQL и PostgreSQL (навык на 20 лет)",
+                desc: "Архитектура БД (3НФ), JOIN, агрегации, оконные функции, индексы, транзакции и оптимизация запросов. Работает с любым языком."
+              },
+              {
+                letter: "В",
+                title: "Инженерная база + AI-агенты",
+                desc: "Git, базовый Linux, Docker. Умение управлять ИИ-агентами через правила, ТЗ, архитектуру и пошаговые планы (Spec-Driven Development), плюс ручной кодинг 2–3 ч/неделю для формы."
+              },
+              {
+                letter: "Г",
+                title: "Монетизация «продавца лопат»",
+                desc: "Прикладная автоматизация рутины для бизнеса: боты, парсеры, бэкенды и ИИ-интеграции — самые быстрые первые заказы и опыт."
+              }
+            ],
+            milestone: {
+              letter: "Д",
+              title: "Целевой уровень и примеры, чего нужно достичь",
+              levelBadge: "Уровень: Уверенный Junior+ (Python + SQL)",
+              summary: "Ты сам проектируешь бэкенд и базу данных, уверенно читаешь и правишь код агента и умеешь доводить проекты до продакшена и оплаты.",
+              examples: [
+                "Боевой Telegram-бот на aiogram 3 + PostgreSQL (каталог, заявки/корзина, роли админа, планировщик уведомлений).",
+                "Собственный REST API на FastAPI + SQLAlchemy с валидацией Pydantic, автотестами pytest и запуском в Docker на VPS.",
+                "Автоматический парсер / сборщик цен (например, Steam или прайсы конкурентов) с сохранением истории в SQL без дублей.",
+                "Первые 2–3 оплачиваемых заказа или коммерческих проекта автоматизации для бизнеса."
+              ]
+            }
+          },
+          {
+            id: "stage-2",
+            step: "ЭТАП 2 · ПОСЛЕ БАЗЫ И ПЕРВОГО ДОХОДА",
+            name: "Развилка тяжёлого класса (выбор по ситуации)",
+            status: "Будущий выбор",
+            goal: "Надёжная долгосрочная специализация поверх сильной базы Python + SQL. Два открытых сценария:",
+            branches: [
+              {
+                id: "csharp",
+                tag: "Текущий фаворит",
+                title: "Вектор А: C# (.NET) → и далее по желанию в ML",
+                sections: [
+                  {
+                    letter: "А",
+                    label: "Почему этот вектор",
+                    text: "Максимальная надёжность (экосистема Microsoft, банки, финтех, крупный энтерпрайз) + открытая дверь в геймдев (Unity)."
+                  },
+                  {
+                    letter: "Б",
+                    label: "План освоения",
+                    text: "Дойти до рабочего уровня C# / ASP.NET Core для заработка и стабильного бэкенда. После закрепления в доходе при желании можно подключить ML как второй супернавык."
+                  },
+                  {
+                    letter: "В",
+                    label: "Целевой уровень",
+                    text: "Уверенный Junior+ / Middle− C# (.NET) Backend-разработчик, способный писать и поддерживать надёжные корпоративные сервисы."
+                  },
+                  {
+                    letter: "Г",
+                    label: "Примеры, чего я должен достичь",
+                    isOutcome: true,
+                    examples: [
+                      "Коммерческий REST API на ASP.NET Core + Entity Framework Core + PostgreSQL с авторизацией, ролями и миграциями.",
+                      "Чистая архитектура (DI, слои, логирование, фоновые задачи), покрытие тестами (xUnit) и деплой в Docker.",
+                      "Уверенное прохождение технических собеседований на C# Backend (финтех, банки, продуктовые компании).",
+                      "Опционально после закрепления в доходе: интеграция Python/ML-микросервиса в .NET-проект или прототип игры на Unity."
+                    ]
+                  }
+                ]
+              },
+              {
+                id: "ml",
+                tag: "Альтернативный вектор",
+                title: "Вектор Б: Глубокий ML / AI Engineering",
+                sections: [
+                  {
+                    letter: "А",
+                    label: "Почему этот вектор",
+                    text: "Прямой рост внутри экосистемы Python без смены языка: весь прошлый опыт сразу работает на повышение грейда."
+                  },
+                  {
+                    letter: "Б",
+                    label: "План освоения",
+                    text: "Математика для ML, Pandas, scikit-learn, PyTorch, работа с данными и построение серьёзных продакшн ИИ-систем и агентов."
+                  },
+                  {
+                    letter: "В",
+                    label: "Целевой уровень",
+                    text: "Уверенный Junior+ / Middle− ML / AI Engineer, умеющий не только обучить модель в ноутбуке, но и вывести её в продакшн."
+                  },
+                  {
+                    letter: "Г",
+                    label: "Примеры, чего я должен достичь",
+                    isOutcome: true,
+                    examples: [
+                      "Полный ML-пайплайн на Pandas + scikit-learn: очистка данных, фичи, валидация и прогнозная модель (спрос, цены, отток) с метриками качества.",
+                      "Нейросетевая модель на PyTorch (NLP, рекомендации или классификация), упакованная в рабочий сервис на FastAPI.",
+                      "Продакшн AI-агент / RAG-система с векторной базой, автопроверкой качества ответов (evals) и контролем затрат.",
+                      "Портфолио из 2–3 воспроизводимых ML/AI-систем в GitHub с экспериментами, тестами и задеплоенным API."
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        sideQuest: {
+          badge: "Антистресс и пет-проекты (по кайфу)",
+          title: "Железо, датчики и банк идей игр",
+          text: "ESP32, Arduino, IoT-эксперименты и проработка концептов игр — держим вне обязательной гонки, чтобы не выгорать и сохранять живой интерес к инженерии."
+        },
+        corePrinciple: {
+          title: "Главный принцип на ближайшие годы",
+          text: "Сначала жёсткая прокачка собственных навыков и накопление финансовой базы — потом инвестиции и запуск своих бизнес-проектов с реальным фундаментом."
+        }
+      };
+
+      var USEFUL_VIDEOS = [
+        {
+          id: 'vid-mager-guide',
+          author: 'magerdev1',
+          title: 'Гайд на правильный вайбкодинг (от программиста)',
+          desc: 'Пошаговая база по работе с ИИ-агентами как инженер: интервью до кода, файлы памяти (SPEC, PLAN, PROGRESS, AGENTS), Git-страховка, автотесты (TDD), ревью и проверка в браузере.',
+          url: 'https://www.youtube.com/watch?v=pqLbWS4YAB4'
+        },
+        {
+          id: 'vid-mager-market',
+          author: 'magerdev1',
+          title: 'Я разозлил и программистов, и вайбкодеров (чем?)',
+          desc: 'Трезвый разбор рынка IT без паники: почему программисты с фундаментом всё ещё нужны, за что реально платит бизнес и как ИИ-инструменты усиливают разработчика.',
+          url: 'https://www.youtube.com/watch?v=4tigFENp6Zc'
+        },
+        {
+          id: 'vid-howdy-leave',
+          author: 'Хауди Хо',
+          title: 'Я ухожу с Ютуба',
+          desc: 'Философия инженерного интереса: почему важно качать глубокое понимание систем (моддинг, реверс-инжиниринг, сложные задачи), а не просто гнаться за трендами.',
+          url: 'https://www.youtube.com/watch?v=j_lq-Oy8A_o'
+        }
+      ];
+
       var GUIDES_DATA = [
         {
           id: 'tma-vs-buttons',
@@ -4049,62 +5025,6 @@
               items: [
                 'Не скрапить HTML-страницы торговой площадки напрямую (тяжёлая вёрстка и быстрые баны).',
                 'Стучаться напрямую в скрытые JSON-эндпоинты Steam Market или использовать готовые API агрегаторов (`CSFloat`, `Buff`, `SteamWebAPI`) через `requests`/`httpx` с сохранением истории цен в SQL.'
-              ]
-            }
-          ]
-        },
-        {
-          id: 'vibe-external-memory',
-          tag: 'Вайбкодинг',
-          tags: ['SPEC.md', 'PLAN.md', 'PROGRESS.md', 'AGENTS.md', 'Skills'],
-          title: 'Триада внешней памяти: как не терять контекст и менять агентов',
-          blocks: [
-            {
-              type: 'p',
-              text: 'Длинный чат быстро «забывает» договорённости. Выноси память проекта в три коротких Markdown-файла в корне репозитория:'
-            },
-            {
-              type: 'ol',
-              items: [
-                '`SPEC.md` — что должно получиться: требования, ограничения и критерии готовности.',
-                '`PLAN.md` — в каком порядке строим фичу и какие файлы трогаем.',
-                '`PROGRESS.md` — что уже сделано, что проверено и какой следующий шаг.'
-              ]
-            },
-            {
-              type: 'summary',
-              text: 'Постоянные правила держи в коротком `AGENTS.md` / `GEMINI.md`, а длинные инструкции под редкие задачи (релиз, дизайн) выноси в `Skills`. Так можно закрыть `Antigravity`, открыть `Claude Code` и продолжить с того же места.'
-            }
-          ]
-        },
-        {
-          id: 'vibe-tdd-second-opinion',
-          tag: 'Качество кода',
-          tags: ['TDD', 'SPEC.md', 'AGENTS.md', 'git diff', 'Second Opinion'],
-          title: 'Анти-читерский TDD и правило «Второго мнения»',
-          blocks: [
-            {
-              type: 'ul',
-              items: [
-                'Сначала агент пишет автотесты строго по `SPEC.md` (они должны упасть — красные), и только потом пишет код, пока тесты не позеленеют.',
-                'Зафиксируй в `AGENTS.md` жёсткое правило: **не менять тесты без разрешения**, и перед коммитом проверяй `git diff --name-only`, чтобы агент не ослабил проверки.',
-                'После реализации открой чистый чат (желательно другой моделью) без истории рассуждений и попроси сравнить код со `SPEC.md` на скрытые логические баги.'
-              ]
-            }
-          ]
-        },
-        {
-          id: 'vibe-worktree-matrix',
-          tag: 'Мультиагентность',
-          tags: ['git worktree', 'Оркестратор', 'Playwright MCP', 'Git'],
-          title: 'Когда нужен git worktree, а когда хватит одного агента',
-          blocks: [
-            {
-              type: 'ul',
-              items: [
-                'Используй `git worktree` + оркестратора, когда есть 2–4 независимых куска работы (например, API, UI и набор тестов), чтобы параллельные агенты не перезатирали файлы друг друга.',
-                'После слияния веток всегда запускай общий прогон тестов и проверку UI глазами агента (встроенный браузер `Antigravity` или `Playwright MCP`) на десктопе и мобильном.',
-                'Не усложняй: для правки одной кнопки, мелкого бага или линейного шага один агент и локальный `git commit` работают быстрее и надёжнее.'
               ]
             }
           ]
@@ -4464,7 +5384,9 @@
         promptInput: document.getElementById('task-prompt-input'),
         starInput: document.getElementById('task-star-input'),
         cancelAddBtn: document.getElementById('cancel-add-btn'),
+        controlsBar: document.getElementById('controls-bar'),
         taskView: document.getElementById('task-view'),
+        strategicPathView: document.getElementById('strategic-path-view'),
         guidesSection: document.getElementById('guides-section'),
         testTier1Btn: document.getElementById('test-tier1-btn'),
         testTier2Btn: document.getElementById('test-tier2-btn'),
@@ -4867,7 +5789,12 @@
       }
 
       function computeTrackProgressAndRank() {
-        var trackTasks = state.tasks.filter(isTaskInActiveScope);
+        var trackTasks = state.activeTrack === 'path'
+          ? state.tasks.filter(function (t) {
+              var st = getStageById(t.stageId);
+              return st && st.subTrack !== 'legacy';
+            })
+          : state.tasks.filter(isTaskInActiveScope);
         var total = trackTasks.length;
         var doneCount = trackTasks.filter(function (t) { return t.done; }).length;
         var percent = total === 0 ? 0 : Math.round((doneCount / total) * 100);
@@ -5056,7 +5983,7 @@
       }
 
       function buildVibecodingSeedTasks() {
-        return mapSeedList(VIBECODING_SEED_ITEMS, 'vc');
+        return mapSeedList(VIBECODING_SEED_ITEMS, 'vc2');
       }
 
       function migrateSqlCurriculumIfNeeded(tasks) {
@@ -5078,14 +6005,17 @@
       }
 
       function migrateVibecodingCurriculumIfNeeded(tasks) {
-        var hasVibecoding = tasks.some(function (t) {
-          return t.stageId >= 30 && t.stageId <= 36;
+        var hasV2 = tasks.some(function (t) {
+          return t.id && t.id.indexOf('vc2-') === 0;
         });
-        if (hasVibecoding) {
+        if (hasV2) {
           return { tasks: tasks, migrated: false };
         }
+        var preserved = tasks.filter(function (t) {
+          return !(t.id && t.id.indexOf('vc-') === 0);
+        });
         return {
-          tasks: tasks.concat(buildVibecodingSeedTasks()),
+          tasks: preserved.concat(buildVibecodingSeedTasks()),
           migrated: true
         };
       }
@@ -5262,6 +6192,49 @@
       /* ============================================================
          SVG ICON & ILLUSTRATION BUILDERS (ZERO innerHTML)
          ============================================================ */
+      function createVideoIcon() {
+        var ns = 'http://www.w3.org/2000/svg';
+        var svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 16 16');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('aria-hidden', 'true');
+        var rect = document.createElementNS(ns, 'rect');
+        rect.setAttribute('x', '1.5');
+        rect.setAttribute('y', '3');
+        rect.setAttribute('width', '13');
+        rect.setAttribute('height', '10');
+        rect.setAttribute('rx', '2.5');
+        rect.setAttribute('stroke', 'currentColor');
+        rect.setAttribute('stroke-width', '1.4');
+        var play = document.createElementNS(ns, 'path');
+        play.setAttribute('d', 'M6.6 5.8L10.4 8L6.6 10.2V5.8Z');
+        play.setAttribute('fill', 'currentColor');
+        svg.appendChild(rect);
+        svg.appendChild(play);
+        return svg;
+      }
+
+      function createDocIcon() {
+        var ns = 'http://www.w3.org/2000/svg';
+        var svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 16 16');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('aria-hidden', 'true');
+        var path = document.createElementNS(ns, 'path');
+        path.setAttribute('d', 'M4 2.2H9.5L12.5 5.2V13.8H4V2.2Z');
+        path.setAttribute('stroke', 'currentColor');
+        path.setAttribute('stroke-width', '1.4');
+        path.setAttribute('stroke-linejoin', 'round');
+        var lines = document.createElementNS(ns, 'path');
+        lines.setAttribute('d', 'M6 8H10.5M6 10.6H9.2');
+        lines.setAttribute('stroke', 'currentColor');
+        lines.setAttribute('stroke-width', '1.3');
+        lines.setAttribute('stroke-linecap', 'round');
+        svg.appendChild(path);
+        svg.appendChild(lines);
+        return svg;
+      }
+
       function createCheckIcon() {
         var ns = 'http://www.w3.org/2000/svg';
         var svg = document.createElementNS(ns, 'svg');
@@ -5881,7 +6854,10 @@
         els.progressTrack.setAttribute('aria-valuenow', String(info.percent));
 
         var activeStage = getActiveStageForTrack(state.activeTrack);
-        if (activeStage) {
+        if (state.activeTrack === 'path') {
+          els.activeStagePill.classList.remove('is-all-done');
+          els.activeStagePill.textContent = 'Стратегическая карта · Общий прогресс';
+        } else if (activeStage) {
           els.activeStagePill.classList.remove('is-all-done');
           els.activeStagePill.textContent = 'В процессе · ' + activeStage.rune + ': ' + (activeStage.shortName || activeStage.title);
         } else if (info.total > 0) {
@@ -6178,6 +7154,32 @@
             card.appendChild(warningEl);
           }
 
+          var hasThreeBlocks = Boolean(stage.theory) || (Array.isArray(stage.materials) && stage.materials.length > 0);
+
+          if (stage.theory) {
+            var theoryBox = document.createElement('div');
+            theoryBox.className = 'stage-theory-box';
+
+            var theoryKicker = document.createElement('div');
+            theoryKicker.className = 'stage-block-kicker';
+            theoryKicker.textContent = 'Объяснение (Теория)';
+
+            var theoryText = document.createElement('p');
+            theoryText.className = 'stage-theory-text';
+            theoryText.textContent = stage.theory;
+
+            theoryBox.appendChild(theoryKicker);
+            theoryBox.appendChild(theoryText);
+            card.appendChild(theoryBox);
+          }
+
+          if (hasThreeBlocks) {
+            var tasksLabel = document.createElement('div');
+            tasksLabel.className = 'stage-tasks-label';
+            tasksLabel.textContent = 'Задачи (Чекбоксы)';
+            card.appendChild(tasksLabel);
+          }
+
           var list = document.createElement('ul');
           list.className = 'task-list';
           var lastGroup = null;
@@ -6194,6 +7196,47 @@
           });
 
           card.appendChild(list);
+
+          if (Array.isArray(stage.materials) && stage.materials.length > 0) {
+            var matBox = document.createElement('div');
+            matBox.className = 'stage-materials-box';
+
+            var matKicker = document.createElement('div');
+            matKicker.className = 'stage-block-kicker';
+            matKicker.textContent = 'Материалы для подробного изучения';
+
+            var matList = document.createElement('ul');
+            matList.className = 'stage-materials-list';
+
+            stage.materials.forEach(function (mat) {
+              var safeHref = sanitizeUrl(mat.url);
+              if (!safeHref) { return; }
+              var matLi = document.createElement('li');
+              var a = document.createElement('a');
+              a.className = 'stage-material-link';
+              a.href = safeHref;
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+              a.appendChild(mat.type === 'video' ? createVideoIcon() : createDocIcon());
+
+              var labelSpan = document.createElement('span');
+              labelSpan.textContent = mat.label;
+              a.appendChild(labelSpan);
+
+              var extSpan = document.createElement('span');
+              extSpan.className = 'stage-material-ext';
+              extSpan.setAttribute('aria-hidden', 'true');
+              extSpan.textContent = '↗';
+              a.appendChild(extSpan);
+
+              matLi.appendChild(a);
+              matList.appendChild(matLi);
+            });
+
+            matBox.appendChild(matKicker);
+            matBox.appendChild(matList);
+            card.appendChild(matBox);
+          }
 
           if (stage.outcome) {
             var outcomeEl = document.createElement('div');
@@ -6360,14 +7403,14 @@
 
         var heading = document.createElement('h2');
         heading.className = 'guides-heading';
-        heading.textContent = 'Практические гайды и бизнес-фишки';
+        heading.textContent = 'Полезное · Видео и практические гайды';
         headingWrap.appendChild(heading);
 
         var allOpen = GUIDES_DATA.every(function (g) { return Boolean(state.openGuides[g.id]); });
         var toggleAllBtn = document.createElement('button');
         toggleAllBtn.type = 'button';
         toggleAllBtn.className = 'guides-toggle-all';
-        toggleAllBtn.textContent = allOpen ? 'Свернуть все' : 'Развернуть все';
+        toggleAllBtn.textContent = allOpen ? 'Свернуть гайды' : 'Развернуть гайды';
         toggleAllBtn.addEventListener('click', function () {
           var nextOpen = !allOpen;
           GUIDES_DATA.forEach(function (g) {
@@ -6378,6 +7421,60 @@
 
         header.appendChild(headingWrap);
         header.appendChild(toggleAllBtn);
+
+        var videosGrid = document.createElement('div');
+        videosGrid.className = 'video-cards-grid';
+
+        USEFUL_VIDEOS.forEach(function (vid) {
+          var safeHref = sanitizeUrl(vid.url);
+          var card = document.createElement('article');
+          card.className = 'video-card';
+
+          var meta = document.createElement('div');
+          meta.className = 'video-card-meta';
+
+          var author = document.createElement('span');
+          author.className = 'video-card-author';
+          author.textContent = vid.author;
+
+          var kind = document.createElement('span');
+          kind.className = 'video-card-kind';
+          kind.textContent = 'YouTube';
+
+          meta.appendChild(author);
+          meta.appendChild(kind);
+
+          var title = document.createElement('h3');
+          title.className = 'video-card-title';
+          title.textContent = vid.title;
+
+          var desc = document.createElement('p');
+          desc.className = 'video-card-desc';
+          desc.textContent = vid.desc;
+
+          card.appendChild(meta);
+          card.appendChild(title);
+          card.appendChild(desc);
+
+          if (safeHref) {
+            var btn = document.createElement('a');
+            btn.className = 'video-card-btn';
+            btn.href = safeHref;
+            btn.target = '_blank';
+            btn.rel = 'noopener noreferrer';
+            btn.appendChild(createVideoIcon());
+            var btnText = document.createElement('span');
+            btnText.textContent = 'Смотреть видео ↗';
+            btn.appendChild(btnText);
+            card.appendChild(btn);
+          }
+
+          videosGrid.appendChild(card);
+        });
+
+        var guidesSublabel = document.createElement('div');
+        guidesSublabel.className = 'guides-sublabel';
+        guidesSublabel.textContent = 'Практические гайды и бизнес-фишки';
 
         var list = document.createElement('div');
         list.className = 'guides-list';
@@ -6472,7 +7569,323 @@
         });
 
         els.guidesSection.appendChild(header);
+        els.guidesSection.appendChild(videosGrid);
+        els.guidesSection.appendChild(guidesSublabel);
         els.guidesSection.appendChild(list);
+      }
+
+      function renderStrategicPathView() {
+        if (!els.strategicPathView) { return; }
+        els.strategicPathView.textContent = '';
+
+        var data = STRATEGIC_PATH_DATA;
+
+        // 1. Hero Card + Anti-Scope Rule
+        var hero = document.createElement('section');
+        hero.className = 'path-hero-card';
+
+        var meander = document.createElement('div');
+        meander.className = 'meander-thin';
+        meander.setAttribute('aria-hidden', 'true');
+        hero.appendChild(meander);
+
+        var heroBody = document.createElement('div');
+        heroBody.className = 'path-hero-body';
+
+        var heroHead = document.createElement('div');
+        heroHead.className = 'path-hero-head';
+
+        var titleWrap = document.createElement('div');
+        var heroKicker = document.createElement('div');
+        heroKicker.className = 'path-hero-kicker';
+        heroKicker.textContent = 'Карта маршрута · Ориентир без лишнего шума';
+        var heroTitle = document.createElement('h2');
+        heroTitle.className = 'path-hero-title';
+        heroTitle.textContent = data.title;
+        var heroSub = document.createElement('p');
+        heroSub.className = 'path-hero-subtitle';
+        heroSub.textContent = data.subtitle;
+        titleWrap.appendChild(heroKicker);
+        titleWrap.appendChild(heroTitle);
+        titleWrap.appendChild(heroSub);
+
+        heroHead.appendChild(titleWrap);
+        heroHead.appendChild(createOliveSprigSvg('concept-olive'));
+        heroBody.appendChild(heroHead);
+
+        var antiBox = document.createElement('div');
+        antiBox.className = 'path-antiscope';
+        var antiBadge = document.createElement('span');
+        antiBadge.className = 'path-antiscope-badge';
+        antiBadge.textContent = data.antiScopeRule.badge;
+        var antiText = document.createElement('p');
+        antiText.className = 'path-antiscope-text';
+        antiText.textContent = data.antiScopeRule.text;
+        antiBox.appendChild(antiBadge);
+        antiBox.appendChild(antiText);
+        heroBody.appendChild(antiBox);
+
+        hero.appendChild(heroBody);
+        els.strategicPathView.appendChild(hero);
+
+        // 2. Vertical Timeline of 2 Stages
+        var timeline = document.createElement('div');
+        timeline.className = 'path-timeline';
+
+        var romanNodes = ['I', 'II'];
+        data.stages.forEach(function (stage, sIdx) {
+          var isFocus = sIdx === 0;
+          var row = document.createElement('div');
+          row.className = 'path-stage-row' + (isFocus ? ' is-active' : '');
+
+          var rail = document.createElement('div');
+          rail.className = 'timeline-rail';
+          rail.setAttribute('aria-hidden', 'true');
+
+          var node = document.createElement('span');
+          node.className = 'timeline-node';
+          node.textContent = romanNodes[sIdx] || String(sIdx + 1);
+
+          var line = document.createElement('span');
+          line.className = 'timeline-line';
+
+          rail.appendChild(node);
+          rail.appendChild(line);
+
+          var card = document.createElement('section');
+          card.className = 'path-stage-card' + (isFocus ? ' is-focus' : '');
+
+          var cardMeander = document.createElement('div');
+          cardMeander.className = 'meander-thin';
+          cardMeander.setAttribute('aria-hidden', 'true');
+          card.appendChild(cardMeander);
+
+          var header = document.createElement('div');
+          header.className = 'path-stage-header';
+
+          var headingLeft = document.createElement('div');
+          var kicker = document.createElement('div');
+          kicker.className = 'path-stage-kicker';
+          kicker.textContent = stage.step;
+          var nameEl = document.createElement('h3');
+          nameEl.className = 'path-stage-name';
+          nameEl.textContent = stage.name;
+          headingLeft.appendChild(kicker);
+          headingLeft.appendChild(nameEl);
+
+          var statusPill = document.createElement('span');
+          statusPill.className = 'path-status-pill' + (isFocus ? ' is-focus' : '');
+          statusPill.textContent = stage.status;
+
+          header.appendChild(headingLeft);
+          header.appendChild(statusPill);
+          card.appendChild(header);
+
+          var body = document.createElement('div');
+          body.className = 'path-stage-body';
+
+          var goalP = document.createElement('p');
+          goalP.className = 'path-stage-goal';
+          goalP.textContent = stage.goal;
+          body.appendChild(goalP);
+
+          if (Array.isArray(stage.pillars)) {
+            var pillarsGrid = document.createElement('div');
+            pillarsGrid.className = 'path-pillars-grid';
+
+            stage.pillars.forEach(function (pillar, pIdx) {
+              var pCard = document.createElement('article');
+              pCard.className = 'path-pillar-card';
+
+              var pHead = document.createElement('div');
+              pHead.className = 'path-pillar-head';
+
+              var pNum = document.createElement('span');
+              pNum.className = 'path-pillar-num';
+              pNum.textContent = pillar.letter || String(pIdx + 1);
+
+              var pTitle = document.createElement('h4');
+              pTitle.className = 'path-pillar-title';
+              pTitle.textContent = pillar.title;
+
+              pHead.appendChild(pNum);
+              pHead.appendChild(pTitle);
+
+              var pDesc = document.createElement('p');
+              pDesc.className = 'path-pillar-desc';
+              pDesc.textContent = pillar.desc;
+
+              pCard.appendChild(pHead);
+              pCard.appendChild(pDesc);
+              pillarsGrid.appendChild(pCard);
+            });
+
+            body.appendChild(pillarsGrid);
+          }
+
+          if (stage.milestone) {
+            var ms = stage.milestone;
+            var msBox = document.createElement('div');
+            msBox.className = 'path-milestone-box';
+
+            var msHead = document.createElement('div');
+            msHead.className = 'path-milestone-head';
+
+            var msLetter = document.createElement('span');
+            msLetter.className = 'path-milestone-letter';
+            msLetter.textContent = ms.letter;
+
+            var msTitle = document.createElement('h4');
+            msTitle.className = 'path-milestone-title';
+            msTitle.textContent = ms.title;
+
+            msHead.appendChild(msLetter);
+            msHead.appendChild(msTitle);
+
+            if (ms.levelBadge) {
+              var lvlPill = document.createElement('span');
+              lvlPill.className = 'path-level-pill';
+              lvlPill.textContent = ms.levelBadge;
+              msHead.appendChild(lvlPill);
+            }
+
+            msBox.appendChild(msHead);
+
+            if (ms.summary) {
+              var msSum = document.createElement('p');
+              msSum.className = 'path-milestone-summary';
+              msSum.textContent = ms.summary;
+              msBox.appendChild(msSum);
+            }
+
+            if (Array.isArray(ms.examples) && ms.examples.length > 0) {
+              var msList = document.createElement('ul');
+              msList.className = 'path-examples-list';
+              ms.examples.forEach(function (exText) {
+                var li = document.createElement('li');
+                li.textContent = exText;
+                msList.appendChild(li);
+              });
+              msBox.appendChild(msList);
+            }
+
+            body.appendChild(msBox);
+          }
+
+          if (Array.isArray(stage.branches)) {
+            var branchesGrid = document.createElement('div');
+            branchesGrid.className = 'path-branches-grid';
+
+            stage.branches.forEach(function (branch) {
+              var isFav = branch.id === 'csharp';
+              var bCard = document.createElement('article');
+              bCard.className = 'path-branch-card' + (isFav ? ' is-favorite' : '');
+
+              var bTag = document.createElement('span');
+              bTag.className = 'path-branch-tag';
+              bTag.textContent = branch.tag;
+
+              var bTitle = document.createElement('h4');
+              bTitle.className = 'path-branch-title';
+              bTitle.textContent = branch.title;
+
+              bCard.appendChild(bTag);
+              bCard.appendChild(bTitle);
+
+              if (Array.isArray(branch.sections)) {
+                var subWrap = document.createElement('div');
+                subWrap.className = 'path-branch-subblocks';
+
+                branch.sections.forEach(function (sec) {
+                  var secEl = document.createElement('div');
+                  secEl.className = 'path-branch-detail' + (sec.isOutcome ? ' is-outcome' : '');
+
+                  var secHead = document.createElement('div');
+                  secHead.className = 'path-branch-detail-head';
+
+                  var secLetter = document.createElement('span');
+                  secLetter.className = 'path-subletter';
+                  secLetter.textContent = sec.letter;
+
+                  var secLbl = document.createElement('span');
+                  secLbl.className = 'path-branch-detail-label';
+                  secLbl.textContent = sec.label;
+
+                  secHead.appendChild(secLetter);
+                  secHead.appendChild(secLbl);
+                  secEl.appendChild(secHead);
+
+                  if (sec.text) {
+                    var secTxt = document.createElement('p');
+                    secTxt.className = 'path-branch-detail-text';
+                    secTxt.textContent = sec.text;
+                    secEl.appendChild(secTxt);
+                  }
+
+                  if (Array.isArray(sec.examples) && sec.examples.length > 0) {
+                    var exList = document.createElement('ul');
+                    exList.className = 'path-examples-list';
+                    sec.examples.forEach(function (exText) {
+                      var li = document.createElement('li');
+                      li.textContent = exText;
+                      exList.appendChild(li);
+                    });
+                    secEl.appendChild(exList);
+                  }
+
+                  subWrap.appendChild(secEl);
+                });
+
+                bCard.appendChild(subWrap);
+              }
+
+              branchesGrid.appendChild(bCard);
+            });
+
+            body.appendChild(branchesGrid);
+          }
+
+          card.appendChild(body);
+          row.appendChild(rail);
+          row.appendChild(card);
+          timeline.appendChild(row);
+        });
+
+        els.strategicPathView.appendChild(timeline);
+
+        // 3. Bottom Cards: Side Quest + Core Principle
+        var bottomGrid = document.createElement('div');
+        bottomGrid.className = 'path-bottom-grid';
+
+        var sqCard = document.createElement('article');
+        sqCard.className = 'path-footer-card is-sidequest';
+        var sqBadge = document.createElement('span');
+        sqBadge.className = 'path-footer-badge';
+        sqBadge.textContent = data.sideQuest.badge;
+        var sqTitle = document.createElement('h3');
+        sqTitle.className = 'path-footer-title';
+        sqTitle.textContent = data.sideQuest.title;
+        var sqText = document.createElement('p');
+        sqText.className = 'path-footer-text';
+        sqText.textContent = data.sideQuest.text;
+        sqCard.appendChild(sqBadge);
+        sqCard.appendChild(sqTitle);
+        sqCard.appendChild(sqText);
+
+        var cpCard = document.createElement('article');
+        cpCard.className = 'path-footer-card is-principle';
+        var cpTitle = document.createElement('h3');
+        cpTitle.className = 'path-footer-title';
+        cpTitle.textContent = data.corePrinciple.title;
+        var cpText = document.createElement('p');
+        cpText.className = 'path-footer-text';
+        cpText.textContent = data.corePrinciple.text;
+        cpCard.appendChild(cpTitle);
+        cpCard.appendChild(cpText);
+
+        bottomGrid.appendChild(sqCard);
+        bottomGrid.appendChild(cpCard);
+        els.strategicPathView.appendChild(bottomGrid);
       }
 
       function render() {
@@ -6481,13 +7894,24 @@
         renderAscentHeader();
         renderAchievementsHall();
         renderConceptCard();
-        renderTabs();
-        if (state.activeTab === 'upcoming') {
-          renderUpcomingView();
-        } else if (state.activeTab === 'focus') {
-          renderFocusView();
+
+        var isPath = state.activeTrack === 'path';
+        if (els.controlsBar) { els.controlsBar.hidden = isPath; }
+        if (isPath && state.isAddOpen) { setAddPanelOpen(false); }
+        els.taskView.hidden = isPath;
+        if (els.strategicPathView) { els.strategicPathView.hidden = !isPath; }
+
+        if (isPath) {
+          renderStrategicPathView();
         } else {
-          renderDoneView();
+          renderTabs();
+          if (state.activeTab === 'upcoming') {
+            renderUpcomingView();
+          } else if (state.activeTab === 'focus') {
+            renderFocusView();
+          } else {
+            renderDoneView();
+          }
         }
         renderGuidesSection();
       }
